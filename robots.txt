@@ -1,0 +1,17 @@
+# Todo o conteúdo é público: buscadores e agentes de IA são bem-vindos.
+User-agent: *
+Allow: /
+
+# Crawlers de IA citados explicitamente (mesma regra acima, deixada clara).
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-User
+User-agent: Claude-SearchBot
+User-agent: PerplexityBot
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+Allow: /
+
+Sitemap: https://micio.dev/sitemap.xml

@@ -1,698 +1,232 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Portfólio de Mauricio Sarda Filho — Desenvolvedor Web Front-End" />
-  <meta name="author" content="Mauricio Sarda Filho" />
-  <title>Mauricio Sarda — Dev Front-End</title>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mauricio Sarda - Desenvolvedor Front-End | micio.dev</title>
+    <meta name="description" content="Portfólio de Mauricio Sarda Filho, desenvolvedor front-end em Santa Catarina. Interfaces semânticas, responsivas e acessíveis. Veja os projetos e entre em contato." />
+    <meta name="author" content="Mauricio Renato Sarda Filho" />
+    <meta name="theme-color" content="#fafaf9" />
+    <meta name="color-scheme" content="light dark" />
 
-  <!-- ===== IDIOMA: canônica + versões alternativas ===== -->
-  <link rel="canonical" href="https://micio.dev/" />
-  <link rel="alternate" hreflang="pt-BR" href="https://micio.dev/" />
-  <link rel="alternate" hreflang="en" href="https://micio.dev/en/" />
-  <link rel="alternate" hreflang="x-default" href="https://micio.dev/" />
+    <!-- Tema (claro/escuro) aplicado antes da primeira pintura: escolha salva ou a do sistema. -->
+    <script>
+      (function () {
+        var t;
+        try { t = localStorage.getItem('micio-theme'); } catch (e) {}
+        if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.dataset.theme = t;
+        document.querySelector('meta[name="theme-color"]').setAttribute('content', t === 'dark' ? '#0c0a09' : '#fafaf9');
+      })();
+    </script>
 
-  <!-- ===== REDIRECIONAMENTO DE IDIOMA (roda antes da renderização) ===== -->
-  <script>
-    (function () {
-      'use strict';
+    <!-- Idioma: canônica + versões alternativas (sem redirecionamento automático para o Google) -->
+    <link rel="canonical" href="https://micio.dev/" />
+    <link rel="alternate" hreflang="pt-BR" href="https://micio.dev/" />
+    <link rel="alternate" hreflang="en" href="https://micio.dev/en/" />
+    <link rel="alternate" hreflang="x-default" href="https://micio.dev/" />
 
-      var CURRENT   = 'pt';              // idioma desta página
-      var OTHER_URL = 'en/index.html';   // caminho da versão em inglês
-      var IS_ENTRY  = true;              // página de entrada: detecta o idioma do dispositivo
-      var KEY       = 'micio-lang';
+    <!-- Compartilhamento em redes sociais -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="micio.dev" />
+    <meta property="og:url" content="https://micio.dev/" />
+    <meta property="og:title" content="Mauricio Sarda - Desenvolvedor Front-End" />
+    <meta property="og:description" content="Interfaces semânticas, responsivas e acessíveis. Veja meus projetos e vamos conversar." />
+    <meta property="og:image" content="https://micio.dev/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Mauricio Sarda, desenvolvedor front-end" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
 
-      var saved = null;
-      try { saved = localStorage.getItem(KEY); } catch (e) { /* storage bloqueado */ }
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <!-- Resumo do site para modelos de IA (llmstxt.org). -->
+    <link rel="alternate" type="text/markdown" href="/llms.txt" title="llms.txt" />
 
-      // 1. Preferência salva pelo usuário sempre vence
-      if (saved === 'pt' || saved === 'en') {
-        if (saved !== CURRENT) location.replace(OTHER_URL + location.hash);
-        return;
+    <!--
+      Preferência de idioma salva pelo visitante (só existe depois que ele
+      clica em PT/EN). Robôs de busca não têm essa preferência, então o
+      Google sempre indexa cada página no seu próprio idioma.
+    -->
+    <script>
+      (function () {
+        try {
+          if (localStorage.getItem('micio-lang') === 'en') location.replace('en/' + location.hash);
+        } catch (e) { /* armazenamento bloqueado */ }
+      })();
+    </script>
+
+    <!--
+      Google Analytics: só carrega em micio.dev (prévias e localhost não
+      poluem os dados) e depois que a página terminou de carregar, para não
+      atrasar a primeira pintura.
+    -->
+    <script>
+      (function () {
+        var GA_ID = 'G-T0G7L4JD7K';
+        if (location.hostname !== 'micio.dev') return;
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () { dataLayer.push(arguments); };
+        gtag('js', new Date());
+        gtag('config', GA_ID);
+        function load() {
+          var s = document.createElement('script');
+          s.async = true;
+          s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+          document.head.appendChild(s);
+        }
+        addEventListener('load', function () {
+          if ('requestIdleCallback' in window) requestIdleCallback(load, { timeout: 3000 });
+          else setTimeout(load, 1500);
+        });
+      })();
+    </script>
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://micio.dev/#website",
+      "url": "https://micio.dev/",
+      "name": "micio.dev",
+      "inLanguage": [
+        "pt-BR",
+        "en"
+      ],
+      "publisher": {
+        "@id": "https://micio.dev/#person"
       }
-
-      // 2. Sem preferência salva: usa o idioma do dispositivo
-      if (!IS_ENTRY) return;
-
-      var langs = (navigator.languages && navigator.languages.length)
-        ? navigator.languages
-        : [navigator.language || CURRENT];
-
-      var preferePt = String(langs[0]).toLowerCase().indexOf('pt') === 0;
-
-      if (!preferePt) location.replace(OTHER_URL + location.hash);
-    })();
-  </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css" />
-  <link rel="icon" type="image/png" href="IMAGES/favicon.png" />
-</head>
-
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-T0G7L4JD7K"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-T0G7L4JD7K');
-</script>
-
-<body>
-
-  <!-- ===== CURSOR PERSONALIZADO ===== -->
-  <div class="cursor" aria-hidden="true"></div>
-  <div class="cursor-follower" aria-hidden="true"></div>
-
-  <!-- ===== LOADER ===== -->
-  <div class="loader" id="loader" role="status" aria-label="Carregando...">
-    <div class="loader__inner">
-      <span class="loader__text">MSF</span>
-      <div class="loader__bar"></div>
-    </div>
-  </div>
-
-  <!-- ===== CABEÇALHO / NAVEGAÇÃO ===== -->
-  <header class="header" id="header" role="banner">
-    <nav class="nav" aria-label="Navegação principal">
-      <a href="#inicio" class="nav__logo" aria-label="Ir para o início">
-        <span class="nav__logo-mark">M</span>auricio<span class="nav__logo-dot">.</span>
-      </a>
-
-      <div class="nav__actions">
-        <ul class="nav__menu" id="navMenu" role="list">
-          <li><a class="nav__link" href="#sobre">Sobre</a></li>
-          <li><a class="nav__link" href="#habilidades">Habilidades</a></li>
-          <li><a class="nav__link" href="#projetos">Projetos</a></li>
-          <li><a class="nav__link" href="#contato">Contato</a></li>
-        </ul>
-
-        <div class="nav__lang" id="langSwitch" role="group" aria-label="Idioma do site">
-          <a class="nav__lang-btn" href="index.html" data-lang="pt" lang="pt-BR" hreflang="pt-BR" aria-current="page">PT</a>
-          <a class="nav__lang-btn" href="en/index.html" data-lang="en" lang="en" hreflang="en">EN</a>
-        </div>
-
-        <button class="nav__toggle" id="navToggle" aria-expanded="false" aria-controls="navMenu" aria-label="Abrir menu">
-          <span class="nav__toggle-line"></span>
-          <span class="nav__toggle-line"></span>
-          <span class="nav__toggle-line"></span>
-        </button>
-      </div>
-    </nav>
-  </header>
-
-  <main id="conteudo-principal">
-
-    <!-- ===== HERO / INÍCIO ===== -->
-    <section class="hero" id="inicio" aria-labelledby="hero-titulo">
-      <div class="hero__bg" aria-hidden="true">
-        <div class="hero__grid"></div>
-        <div class="hero__blob hero__blob--1"></div>
-        <div class="hero__blob hero__blob--2"></div>
-      </div>
-
-      <div class="hero__content">
-        <p class="hero__intro reveal-text">Olá, eu sou</p>
-        <h1 class="hero__name reveal-text" id="hero-titulo">
-          Mauricio<br />
-          <span class="hero__surname">Sarda.</span>
-        </h1>
-        <p class="hero__role reveal-text">
-          <span class="typewriter" aria-label="Desenvolvedor Front-End">
-            <span class="typewriter__text"></span>
-            <span class="typewriter__cursor" aria-hidden="true">|</span>
-          </span>
-        </p>
-        <p class="hero__desc reveal-text">
-          Apaixonado por tecnologia e criação de experiências digitais únicas. Transformando ideias em interfaces funcionais e elegantes.
-        </p>
-        <div class="hero__actions reveal-text">
-          <a class="btn btn--primary" href="#projetos">Ver Projetos</a>
-          <a class="btn btn--ghost" href="#contato">Vamos Conversar</a>
-        </div>
-      </div>
-
-      <figure class="hero__photo reveal-text" aria-label="Foto de Mauricio Sarda Filho">
-        <div class="hero__photo-frame">
-          <img
-            src="IMAGES/IMG_3269.png"
-            alt="Mauricio Sarda Filho, desenvolvedor web front-end"
-            class="hero__img"
-            width="400"
-            height="400"
-          />
-          <div class="hero__photo-ring" aria-hidden="true"></div>
-          <div class="hero__photo-ring hero__photo-ring--2" aria-hidden="true"></div>
-          <div class="hero__photo-dots" aria-hidden="true"></div>
-        </div>
-        <figcaption class="sr-only">Mauricio Sarda Filho — Desenvolvedor Web</figcaption>
-      </figure>
-
-      <div class="hero__scroll" aria-hidden="true">
-        <span class="hero__scroll-text">scroll</span>
-        <div class="hero__scroll-line"></div>
-      </div>
-    </section>
-
-    <!-- ===== SOBRE ===== -->
-    <section class="sobre" id="sobre" aria-labelledby="sobre-titulo">
-      <div class="container">
-        <header class="section-header">
-          <span class="section-tag">01. Sobre mim</span>
-          <h2 class="section-title" id="sobre-titulo">Quem sou eu?</h2>
-        </header>
-
-        <div class="sobre__grid">
-          <article class="sobre__texto">
-            <p>
-              Me chamo <strong>Mauricio Renato Sarda Filho</strong>, sou um desenvolvedor web em início de carreira, com sede de aprender e criar. Minha trajetória na tecnologia começou pela manutenção de hardware e edição de vídeo, e agora se expande para o universo do desenvolvimento web.
-            </p>
-            <p>
-              Atualmente foco no front-end — construindo interfaces semânticas, responsivas e acessíveis. Acredito que bom código e bom design andam juntos.
-            </p>
-            <p>
-              Sou fluente em <strong>Inglês (B1)</strong> e tenho base em <strong>Alemão (A2)</strong>, o que me permite consumir documentação e colaborar em projetos internacionais.
-            </p>
-          </article>
-
-          <aside class="sobre__detalhes" aria-label="Detalhes pessoais">
-            <dl class="sobre__info-list">
-              <div class="sobre__info-item">
-                <dt>Localização</dt>
-                <dd>Santa Catarina, Brasil</dd>
-              </div>
-              <div class="sobre__info-item">
-                <dt>Disponível</dt>
-                <dd><span class="status-badge status-badge--online">Aberto a oportunidades</span></dd>
-              </div>
-              <div class="sobre__info-item">
-                <dt>Idiomas</dt>
-                <dd>Português · Inglês B1 · Alemão A2</dd>
-              </div>
-              <div class="sobre__info-item">
-                <dt>Foco</dt>
-                <dd>Front-End Development</dd>
-              </div>
-            </dl>
-          </aside>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== HABILIDADES ===== -->
-    <section class="habilidades" id="habilidades" aria-labelledby="habilidades-titulo">
-      <div class="container">
-        <header class="section-header">
-          <span class="section-tag">02. Habilidades</span>
-          <h2 class="section-title" id="habilidades-titulo">Minhas habilidades</h2>
-        </header>
-
-        <div class="habilidades__grid">
-
-          <article class="skill-card" data-delay="0">
-            <header class="skill-card__header">
-              <span class="skill-card__icon" aria-hidden="true">
-                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
-              </span>
-              <h3 class="skill-card__name">HTML5</h3>
-              <span class="skill-card__level">Iniciante</span>
-            </header>
-            <div class="skill-card__bar" aria-hidden="true">
-              <div class="skill-card__fill" style="--fill: 65%"></div>
-            </div>
-            <p class="skill-card__desc">Estruturas semânticas, acessibilidade e design responsivo.</p>
-          </article>
-
-          <article class="skill-card" data-delay="1">
-            <header class="skill-card__header">
-              <span class="skill-card__icon" aria-hidden="true">
-                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
-              </span>
-              <h3 class="skill-card__name">CSS3</h3>
-              <span class="skill-card__level">Iniciante</span>
-            </header>
-            <div class="skill-card__bar" aria-hidden="true">
-              <div class="skill-card__fill" style="--fill: 60%"></div>
-            </div>
-            <p class="skill-card__desc">Flexbox, Grid, animações CSS e design responsivo.</p>
-          </article>
-
-          <article class="skill-card" data-delay="2">
-            <header class="skill-card__header">
-              <span class="skill-card__icon" aria-hidden="true">
-                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
-              </span>
-              <h3 class="skill-card__name">JavaScript</h3>
-              <span class="skill-card__level">Básico</span>
-            </header>
-            <div class="skill-card__bar" aria-hidden="true">
-              <div class="skill-card__fill" style="--fill: 40%"></div>
-            </div>
-            <p class="skill-card__desc">Criação de funções, callbacks e sistemas.</p>
-          </article>
-
-          <article class="skill-card" data-delay="3">
-            <header class="skill-card__header">
-              <span class="skill-card__icon" aria-hidden="true">
-                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
-              </span>
-              <h3 class="skill-card__name">Edição de Vídeo</h3>
-              <span class="skill-card__level">Intermediário</span>
-            </header>
-            <div class="skill-card__bar" aria-hidden="true">
-              <div class="skill-card__fill" style="--fill: 75%"></div>
-            </div>
-            <p class="skill-card__desc">Adobe Premiere Pro — cortes, animações, transições e edições.</p>
-          </article>
-
-          <article class="skill-card" data-delay="4">
-            <header class="skill-card__header">
-              <span class="skill-card__icon" aria-hidden="true">
-                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-              </span>
-              <h3 class="skill-card__name">Manutenção de PCs</h3>
-              <span class="skill-card__level">Intermediário</span>
-            </header>
-            <div class="skill-card__bar" aria-hidden="true">
-              <div class="skill-card__fill" style="--fill: 80%"></div>
-            </div>
-            <p class="skill-card__desc">Hardware, diagnóstico, montagem e manutenção de computadores e notebooks.</p>
-          </article>
-
-          <article class="skill-card" data-delay="5">
-            <header class="skill-card__header">
-              <span class="skill-card__icon" aria-hidden="true">
-                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-              </span>
-              <h3 class="skill-card__name">Inglês B1</h3>
-              <span class="skill-card__level">Intermediário</span>
-            </header>
-            <div class="skill-card__bar" aria-hidden="true">
-              <div class="skill-card__fill" style="--fill: 55%"></div>
-            </div>
-            <p class="skill-card__desc">Leitura de documentação, comunicação escrita e colaboração técnica.</p>
-          </article>
-
-        </div>
-
-        <!-- Tabela de Tecnologias -->
-        <div class="tech-table-wrapper" role="region" aria-label="Tabela de tecnologias">
-          <table class="tech-table">
-            <caption class="tech-table__caption">Resumo de tecnologias e níveis de experiência</caption>
-            <thead>
-              <tr>
-                <th scope="col">Tecnologia</th>
-                <th scope="col">Nível</th>
-                <th scope="col">Descrição</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td data-label="Tecnologia"><strong>HTML5</strong></td>
-                <td data-label="Nível"><span class="badge badge--blue">Iniciante</span></td>
-                <td data-label="Descrição">Estruturas semânticas e responsivas.</td>
-              </tr>
-              <tr>
-                <td data-label="Tecnologia"><strong>CSS3</strong></td>
-                <td data-label="Nível"><span class="badge badge--blue">Iniciante</span></td>
-                <td data-label="Descrição">Flexbox, Grid, animações e design responsivo.</td>
-              </tr>
-              <tr>
-                <td data-label="Tecnologia"><strong>JavaScript</strong></td>
-                <td data-label="Nível"><span class="badge badge--yellow">Básico</span></td>
-                <td data-label="Descrição">Criação de funções, callbacks e sistemas.</td>
-              </tr>
-              <tr>
-                <td data-label="Tecnologia"><strong>Adobe Premiere</strong></td>
-                <td data-label="Nível"><span class="badge badge--green">Intermediário</span></td>
-                <td data-label="Descrição">Edição, corte e edições.</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== PROJETOS ===== -->
-    <section class="projetos" id="projetos" aria-labelledby="projetos-titulo">
-      <div class="container">
-        <header class="section-header">
-          <span class="section-tag">03. Projetos</span>
-          <h2 class="section-title" id="projetos-titulo">O que eu construí</h2>
-        </header>
-
-        <div class="projetos__grid">
-
-          <article class="project-card project-card--featured">
-            <div class="project-card__visual" aria-hidden="true">
-              <div class="project-card__preview">
-                <div class="browser-mock">
-                  <div class="browser-mock__bar">
-                    <span></span><span></span><span></span>
-                  </div>
-                  <div class="browser-mock__screen">
-                    <div class="browser-mock__content">
-                      <div class="mock-line mock-line--header"></div>
-                      <div class="mock-line"></div>
-                      <div class="mock-line mock-line--short"></div>
-                      <div class="mock-grid">
-                        <div class="mock-block"></div>
-                        <div class="mock-block"></div>
-                        <div class="mock-block"></div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="project-card__body">
-              <span class="project-card__tag">Projeto Pessoal</span>
-              <h3 class="project-card__title">Portfólio Dev</h3>
-              <p class="project-card__desc">
-                Este portfólio — segundo projeto desenvolvido independente, desenvolvido com suporte de inteligência artificial. Construído com HTML semântico, CSS moderno (Flexbox + Grid + Variáveis) e JavaScript. Foco em acessibilidade, animações e design profissional.
-              </p>
-              <ul class="project-card__tech" role="list" aria-label="Tecnologias usadas">
-                <li class="hability-html">HTML</li>
-                <li class="hability-css">CSS</li>
-                <li class="hability-javascript">JavaScript</li>
-              </ul>
-              <div class="project-card__links">
-                <a href="https://github.com/fleche12rsk/My-portfolio" target="_blank" class="btn btn--sm btn--primary" aria-label="Ver código do portfólio no GitHub">Código</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="project-card">
-            <div class="project-card__visual" aria-hidden="true">
-              <div class="project-card__preview project-card__preview--alt">
-                <div class="browser-mock">
-                  <div class="browser-mock__bar">
-                    <span></span><span></span><span></span>
-                  </div>
-                  <div class="browser-mock__screen">
-                    <div class="browser-mock__content">
-                      <div class="mock-hero"></div>
-                      <div class="mock-line"></div>
-                      <div class="mock-line mock-line--short"></div>
-                      <div class="mock-btn"></div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="project-card__body">
-              <span class="project-card__tag">Primeiro Projeto</span>
-              <h3 class="project-card__title">SkillMatch JS</h3>
-              <p class="project-card__desc">
-                Primeiro projeto desenvolvido realizando o curso de programação Front-End gerenciado pela SCTEC. Objetivo de analisar o candidato e a vaga, e indicar o nível/porcentagem de compatibilidade entre ambos, habilidades faltantes, etc.., utilizando JavaScript para processar as informações e apresentar os resultados.
-              </p>
-              <ul class="project-card__tech" role="list" aria-label="Tecnologias usadas">
-                <li class="hability-javascript">JavaScript</li>  
-              </ul>
-              <div class="project-card__links">
-                <a href="https://github.com/fleche12rsk/SkillMatch-JS" target="_blank" class="btn btn--sm btn--primary" aria-label="Ver código da landing page no GitHub">Código</a>
-                
-              </div>
-            </div>
-            <br>
-          </article>
-
-          <article class="project-card">
-            <div class="project-card__visual" aria-hidden="true">
-              <div class="project-card__preview project-card__preview--alt">
-                <div class="browser-mock">
-                  <div class="browser-mock__bar">
-                    <span></span><span></span><span></span>
-                  </div>
-                  <div class="browser-mock__screen">
-                    <div class="browser-mock__content">
-                      <div class="mock-hero_02"></div>
-                      <div class="mock-line"></div>
-                      <div class="mock-line mock-line--short"></div>
-                      <div class="mock-btn_02"></div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="project-card__body">
-              <span class="project-card__tag">Segundo Projeto</span>
-              <h3 class="project-card__title">Salão de beleza</h3>
-              <p class="project-card__desc">
-                Este projeto é uma Landing Page desenvolvida utilizando HTML, CSS e JavaScript, utilizando conceitos de design responsivo e interatividade para criar uma experiência atraente e imersiva para os usuários.
-              </p>
-              <ul class="project-card__tech" role="list" aria-label="Tecnologias usadas">
-                <li class="hability-html">HTML</li>       
-                <li class="hability-css">CSS</li>       
-                <li class="hability-javascript" >JavaScript</li>       
-              </ul>
-              <div class="project-card__links">
-                <a href="https://github.com/fleche12rsk/landing-page-01" target="_blank" class="btn btn--sm btn--primary" aria-label="Ver código da landing page no GitHub">Código</a>
-                <a href="https://fleche12rsk.github.io/landing-page-01/" target="_blank" class="btn btn--sm btn--ghost" aria-label="Acessar o website">Acessar Website</a>
-              </div>
-            </div>
-            <br>
-          </article>
-
-          <article class="project-card" style="display: none;">
-            <div class="project-card__visual" aria-hidden="true">
-              <div class="project-card__preview project-card__preview--alt">
-                <div class="browser-mock">
-                  <div class="browser-mock__bar">
-                    <span></span><span></span><span></span>
-                  </div>
-                  <div class="browser-mock__screen">
-                    <div class="browser-mock__content">
-                      <div class="mock-hero_03"></div>
-                      <div class="mock-line"></div>
-                      <div class="mock-line mock-line--short"></div>
-                      <div class="mock-btn_03"></div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="project-card__body">
-              <span class="project-card__tag">Terceiro Projeto</span>
-              <h3 class="project-card__title">Sítio Três Cascatas</h3>
-              <p class="project-card__desc">
-                Este projeto é uma Landing Page desenvolvida para os donos da hospedagem Sítio Três Cascatas, utilizando um design responsivo e acessível para criar uma experiência atraente e imersiva para os usuários.
-              </p>
-              <ul class="project-card__tech" role="list" aria-label="Tecnologias usadas">
-                <li class="hability-html">HTML</li>       
-                <li class="hability-css">CSS</li>       
-                <li class="hability-javascript" >JavaScript</li>       
-              </ul>
-              <div class="project-card__links">
-                <a href="https://sitiotrescascatas.com.br/" target="_blank" class="btn btn--sm btn--ghost" aria-label="Acessar o website">Acessar Website</a>
-              </div>
-            </div>
-            <br>
-          </article>
-
-          <article class="project-card">
-            <div class="project-card__visual" aria-hidden="true">
-              <div class="project-card__preview project-card__preview--alt">
-                <div class="browser-mock">
-                  <div class="browser-mock__bar">
-                    <span></span><span></span><span></span>
-                  </div>
-                  <div class="browser-mock__screen">
-                    <div class="browser-mock__content">
-                      <div class="mock-hero_02"></div>
-                      <div class="mock-line"></div>
-                      <div class="mock-line mock-line--short"></div>
-                      <div class="mock-btn_02"></div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="project-card__body">
-              <span class="project-card__tag">Quarto Projeto</span>
-              <h3 class="project-card__title">Salão de beleza v2</h3>
-              <p class="project-card__desc">
-                Este projeto é uma Landing Page desenvolvida utilizando HTML, CSS e JavaScript, utilizando conceitos de design responsivo e interatividade para criar uma experiência atraente e imersiva para os usuários.
-              </p>
-              <ul class="project-card__tech" role="list" aria-label="Tecnologias usadas">
-                <li class="hability-html">HTML</li>       
-                <li class="hability-css">CSS</li>       
-                <li class="hability-javascript" >JavaScript</li>       
-              </ul>
-              <div class="project-card__links">
-                <a href="https://github.com/fleche12rsk/landing-page-02" target="_blank" class="btn btn--sm btn--primary" aria-label="Ver código da landing page no GitHub">Código</a>
-                <a href="https://fleche12rsk.github.io/landing-page-02/" target="_blank" class="btn btn--sm btn--ghost" aria-label="Acessar o website">Acessar Website</a>
-              </div>
-            </div>
-            <br>
-          </article>
-
-          <!-- Card "Em Breve" -->
-          <article class="project-card project-card--soon" aria-label="Projeto em desenvolvimento">
-            <div class="project-card__soon-content">
-              <span class="project-card__soon-icon" aria-hidden="true">🚧</span>
-              <h3 class="project-card__title">Próximo Projeto</h3>
-              <p>Em desenvolvimento. Novas ideias sempre surgindo.</p>
-              <span class="badge badge--yellow">Em breve</span>
-            </div>
-          </article>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== CONTATO ===== -->
-    <section class="contato" id="contato" aria-labelledby="contato-titulo">
-      <div class="container">
-        <header class="section-header">
-          <span class="section-tag">04. Contato</span>
-          <h2 class="section-title" id="contato-titulo">Vamos trabalhar juntos</h2>
-          <p class="section-subtitle">Tem um projeto em mente? Entre em contato — adoro novas oportunidades.</p>
-        </header>
-
-        <div class="contato__grid">
-
-          <aside class="contato__info" aria-label="Informações de contato">
-            <address class="contact-info">
-              <div class="contact-info__item">
-                <span class="contact-info__icon" aria-hidden="true">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-                </span>
-                <div>
-                  <dt>E-mail</dt>
-                  <dd><a href="mailto:mauriciorenatosarda@gmail.com">mauriciorenatosarda@gmail.com</a></dd>
-                </div>
-              </div>
-              <div class="contact-info__item">
-                <span class="contact-info__icon" aria-hidden="true">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.6 3.41 2 2 0 0 1 3.57 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.54a16 16 0 0 0 6 6l.92-.92a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-                </span>
-                <div>
-                  <dt>Telefone</dt>
-                  <dd><a href="tel:+5547933805454">(47) 93380-5454</a></dd>
-                </div>
-              </div>
-            </address>
-
-            <nav class="social-links" aria-label="Redes sociais">
-              <a href="https://www.linkedin.com/in/mauricio-sarda-filho/" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn de Mauricio Sarda">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
-                LinkedIn
-              </a>
-              <a href="https://www.instagram.com/mauriciosardafilho/" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="Instagram de Mauricio Sarda">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor"/></svg>
-                Instagram
-              </a>
-              <a href="https://wa.me/5547933805454?text=Olá!%20Gostaria%20de%20saber%20mais%20informações%20sobre%20orçamentos%20e%20outras%20coisas." class="social-link" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp de Mauricio Sarda">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.117.554 4.103 1.523 5.827L.057 23.428a.75.75 0 0 0 .921.921l5.601-1.466A11.945 11.945 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.907 0-3.693-.505-5.228-1.387l-.374-.22-3.878 1.016 1.016-3.878-.22-.374A9.953 9.953 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
-                WhatsApp
-              </a>
-            </nav>
-          </aside>
-
-          <div class="contato__form-wrapper">
-            <form action="https://formsubmit.co/mauriciorenatosarda@gmail.com" method="POST" class="contact-form" id="formulario-contato" novalidate aria-label="Formulário de contato">
-              <div class="form-group">
-                <label class="form-label" for="nome">Nome completo <span aria-hidden="true">*</span></label>
-                <input
-                  class="form-input"
-                  type="text"
-                  id="nome"
-                  name="nome"
-                  required
-                  autocomplete="name"
-                  placeholder="Seu nome"
-                  aria-required="true"
-                />
-              </div>
-
-              <div class="form-group">
-                <label class="form-label" for="email">E-mail <span aria-hidden="true">*</span></label>
-                <input
-                  class="form-input"
-                  type="email"
-                  id="email"
-                  name="email"
-                  required
-                  autocomplete="email"
-                  placeholder="seu@email.com"
-                  aria-required="true"
-                />
-              </div>
-
-              <div class="form-group">
-                <label class="form-label" for="telefone">Telefone</label>
-                <input
-                  class="form-input"
-                  type="tel"
-                  id="telefone"
-                  name="telefone"
-                  autocomplete="tel"
-                  placeholder="+55 (49) 99999-9999"
-                  maxlength="20"
-                />
-              </div>
-
-              <div class="form-group">
-                <label class="form-label" for="assunto">Assunto</label>
-                <select class="form-select" id="assunto" name="assunto">
-                  <option value="">Selecione um assunto</option>
-                  <option value="orcamento">Orçamento</option>
-                  <option value="duvida">Dúvida</option>
-                  <option value="colaboracao">Colaboração</option>
-                  <option value="outro">Outro</option>
-                </select>
-              </div>
-
-              <div class="form-group form-group--full">
-                <label class="form-label" for="mensagem">Mensagem <span aria-hidden="true">*</span></label>
-                <textarea
-                  class="form-textarea"
-                  id="mensagem"
-                  name="mensagem"
-                  rows="5"
-                  required
-                  placeholder="Conta-me sobre seu projeto ou ideia..."
-                  aria-required="true"
-                ></textarea>
-              </div>
-
-              <div class="form-group form-group--full">
-                <button class="btn btn--primary btn--full" type="submit">
-                  Enviar Mensagem
-                  <span class="btn__icon" aria-hidden="true">→</span>
-                </button>
-              </div>
-
-              <div class="form-feedback" id="form-feedback" role="alert" aria-live="polite"></div>
-            </form>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- ===== RODAPÉ ===== -->
-  <footer class="footer" role="contentinfo">
-    <div class="container">
-      <div class="footer__inner">
-        <p class="footer__copy">
-          &copy; <time datetime="2026">2026</time>
-          <a href="https://www.instagram.com/mauriciosardafilho/" target="_blank" rel="noopener noreferrer">Mauricio Renato Sarda Filho</a>.
-          Todos os direitos reservados.
-        </p>
-        <p class="footer__made">
-          Feito com <span aria-label="amor">❤️</span> e muito café ☕
-        </p>
-      </div>
-    </div>
-  </footer>
-
-  <script src="script.js"></script>
-</body>
+    },
+    {
+      "@type": "ProfilePage",
+      "@id": "https://micio.dev/#page",
+      "url": "https://micio.dev/",
+      "inLanguage": "pt-BR",
+      "isPartOf": {
+        "@id": "https://micio.dev/#website"
+      },
+      "mainEntity": {
+        "@id": "https://micio.dev/#person"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://micio.dev/#person",
+      "name": "Mauricio Renato Sarda Filho",
+      "alternateName": "Mauricio Sarda",
+      "url": "https://micio.dev/",
+      "image": "https://micio.dev/og-image.jpg",
+      "jobTitle": "Desenvolvedor Front-End",
+      "email": "mailto:mauriciorenatosarda@gmail.com",
+      "telephone": "+55-47-93380-5454",
+      "address": {
+        "@type": "PostalAddress",
+        "addressRegion": "Santa Catarina",
+        "addressCountry": "BR"
+      },
+      "knowsLanguage": [
+        "pt-BR",
+        "en",
+        "de"
+      ],
+      "knowsAbout": [
+        "HTML5",
+        "CSS3",
+        "JavaScript",
+        "React",
+        "Vite",
+        "Acessibilidade web",
+        "Design responsivo",
+        "Adobe Premiere Pro"
+      ],
+      "sameAs": [
+        "https://www.linkedin.com/in/mauricio-sarda-filho/",
+        "https://www.instagram.com/mauriciosardafilho/",
+        "https://github.com/fleche12rsk"
+      ],
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "Contato profissional",
+        "email": "mauriciorenatosarda@gmail.com",
+        "telephone": "+55-47-93380-5454",
+        "availableLanguage": [
+          "Portuguese",
+          "English"
+        ],
+        "url": "https://micio.dev/contact/"
+      },
+      "description": "Desenvolvedor front-end em início de carreira em Santa Catarina, Brasil."
+    },
+    {
+      "@type": "ItemList",
+      "name": "Projetos",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "item": {
+            "@type": "SoftwareApplication",
+            "name": "Ponto",
+            "applicationCategory": "BusinessApplication",
+            "operatingSystem": "Android, Web",
+            "url": "https://fleche12rsk.github.io/Ponto/",
+            "codeRepository": "https://github.com/fleche12rsk/Ponto",
+            "description": "Controle de tempo para freelancers com relatório mensal em PDF.",
+            "author": {
+              "@id": "https://micio.dev/#person"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "item": {
+            "@type": "SoftwareSourceCode",
+            "name": "SkillMatch JS",
+            "codeRepository": "https://github.com/fleche12rsk/SkillMatch-JS",
+            "programmingLanguage": "JavaScript",
+            "author": {
+              "@id": "https://micio.dev/#person"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "item": {
+            "@type": "WebSite",
+            "name": "Salão de beleza",
+            "url": "https://fleche12rsk.github.io/landing-page-01/",
+            "author": {
+              "@id": "https://micio.dev/#person"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "item": {
+            "@type": "WebSite",
+            "name": "Salão de beleza v2",
+            "url": "https://fleche12rsk.github.io/landing-page-02/",
+            "author": {
+              "@id": "https://micio.dev/#person"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <script type="module" crossorigin src="/assets/main-B9F2Hof4.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/style-B4nBl9-i.css">
+  <link rel="preload" href="/assets/geist-latin-wght-normal-BgDaEnEv.woff2" as="font" type="font/woff2" crossorigin />
+  </head>
+  <body>
+    <div id="root"><a class="skip-link" href="#conteudo">Pular para o conteúdo</a><header class="header"><nav class="nav container" aria-label="Navegação principal"><a href="#inicio" class="nav__brand" aria-label="Mauricio Sarda, ir para o início">Mauricio Sarda</a><ul class="nav__menu" id="nav-menu" role="list"><li><a class="nav__link" href="#sobre">Sobre</a></li><li><a class="nav__link" href="#trajetoria">Trajetória</a></li><li><a class="nav__link" href="#habilidades">Habilidades</a></li><li><a class="nav__link" href="#projetos">Projetos</a></li><li><a class="nav__link" href="#contato">Contato</a></li></ul><div class="nav__tools"><div class="lang-switch" role="group" aria-label="Idioma do site"><a class="lang-switch__option" href="/" hrefLang="pt-BR" lang="pt-BR" aria-current="page">PT<span class="sr-only"> (<!-- -->Português<!-- -->)</span></a><a class="lang-switch__option" href="/en/" hrefLang="en" lang="en">EN<span class="sr-only"> (<!-- -->English<!-- -->)</span></a></div><button type="button" class="icon-button theme-toggle" aria-label="Ativar tema escuro" title="Ativar tema escuro"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-moon theme-toggle__moon" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sun theme-toggle__sun" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg></button><button type="button" class="icon-button nav__toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Abrir menu"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-menu" aria-hidden="true"><path d="M4 5h16"></path><path d="M4 12h16"></path><path d="M4 19h16"></path></svg></button></div></nav></header><main id="conteudo" tabindex="-1"><section class="hero" id="inicio" aria-labelledby="hero-title"><div class="container bento"><div class="tile bento__intro"><p class="status">Aberto a oportunidades</p><h1 class="hero__name" id="hero-title">Mauricio Sarda</h1><p class="hero__eyebrow">Desenvolvedor front-end · Santa Catarina, Brasil</p><p class="hero__description">Apaixonado por tecnologia e por criar experiências digitais. Transformo ideias em interfaces funcionais, acessíveis e elegantes.</p><div class="hero__actions"><a class="button" href="#projetos">Ver projetos<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-down" aria-hidden="true"><path d="M12 5v14"></path><path d="m19 12-7 7-7-7"></path></svg></a><a class="text-link" href="#contato">Entrar em contato<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a></div></div><div class="tile bento__photo"><picture><source type="image/avif" srcSet="/assets/profile-320-BIvYbXtq.avif 320w, /assets/profile-480--nx_3PuM.avif 480w, /assets/profile-640-7KosOLcN.avif 640w, /assets/profile-800-Dr3H99-_.avif 800w" sizes="(min-width: 1100px) 380px, (min-width: 701px) 30vw, 92vw"/><source type="image/webp" srcSet="/assets/profile-320-CESB5hZG.webp 320w, /assets/profile-480-BdfNd9mM.webp 480w, /assets/profile-640-Clr-f5be.webp 640w, /assets/profile-800-CRg6oa1X.webp 800w" sizes="(min-width: 1100px) 380px, (min-width: 701px) 30vw, 92vw"/><img src="/assets/profile-640-D2PKpP1e.jpg" alt="Mauricio Sarda Filho, desenvolvedor web front-end, usando óculos redondos e chapéu de palha" width="640" height="800" fetchPriority="high" decoding="async"/></picture></div><div class="tile bento__stack"><p class="tile__label">Stack atual</p><ul class="stack" role="list"><li class="stack__item"><svg class="tech-icon" width="24" height="24" viewBox="0 0 24 24" fill="#E34F26" aria-hidden="true" focusable="false"><path d="M1.5 0h21l-1.91 21.563L11.977 24l-8.564-2.438L1.5 0zm7.031 9.75l-.232-2.718 10.059.003.23-2.622L5.412 4.41l.698 8.01h9.126l-.326 3.426-2.91.804-2.955-.81-.188-2.11H6.248l.33 4.171L12 19.351l5.379-1.443.744-8.157H8.531z"></path></svg><span>HTML5</span></li><li class="stack__item"><svg class="tech-icon" width="24" height="24" viewBox="0 0 24 24" fill="#663399" aria-hidden="true" focusable="false"><path d="M0 0v20.16A3.84 3.84 0 0 0 3.84 24h16.32A3.84 3.84 0 0 0 24 20.16V3.84A3.84 3.84 0 0 0 20.16 0Zm14.256 13.08c1.56 0 2.28 1.08 2.304 2.64h-1.608c.024-.288-.048-.6-.144-.84-.096-.192-.288-.264-.552-.264-.456 0-.696.264-.696.84-.024.576.288.888.768 1.08.72.288 1.608.744 1.92 1.296q.432.648.432 1.656c0 1.608-.912 2.592-2.496 2.592-1.656 0-2.4-1.032-2.424-2.688h1.68c0 .792.264 1.176.792 1.176.264 0 .456-.072.552-.24.192-.312.24-1.176-.048-1.512-.312-.408-.912-.6-1.32-.816q-.828-.396-1.224-.936c-.24-.36-.36-.888-.36-1.536 0-1.44.936-2.472 2.424-2.448m5.4 0c1.584 0 2.304 1.08 2.328 2.64h-1.608c0-.288-.048-.6-.168-.84-.096-.192-.264-.264-.528-.264-.48 0-.72.264-.72.84s.288.888.792 1.08c.696.288 1.608.744 1.92 1.296.264.432.408.984.408 1.656.024 1.608-.888 2.592-2.472 2.592-1.68 0-2.424-1.056-2.448-2.688h1.68c0 .744.264 1.176.792 1.176.264 0 .456-.072.552-.24.216-.312.264-1.176-.048-1.512-.288-.408-.888-.6-1.32-.816-.552-.264-.96-.576-1.2-.936s-.36-.888-.36-1.536c-.024-1.44.912-2.472 2.4-2.448m-11.031.018c.711-.006 1.419.198 1.839.63.432.432.672 1.128.648 1.992H9.336c.024-.456-.096-.792-.432-.96-.312-.144-.768-.048-.888.24-.12.264-.192.576-.168.864v3.504c0 .744.264 1.128.768 1.128a.65.65 0 0 0 .552-.264c.168-.24.192-.552.168-.84h1.776c.096 1.632-.984 2.712-2.568 2.688-1.536 0-2.496-.864-2.472-2.472v-4.032c0-.816.24-1.44.696-1.848.432-.408 1.146-.624 1.857-.63"></path></svg><span>CSS3</span></li><li class="stack__item"><svg class="tech-icon" width="24" height="24" viewBox="0 0 24 24" fill="#F7DF1E" aria-hidden="true" focusable="false"><path d="M0 0h24v24H0V0zm22.034 18.276c-.175-1.095-.888-2.015-3.003-2.873-.736-.345-1.554-.585-1.797-1.14-.091-.33-.105-.51-.046-.705.15-.646.915-.84 1.515-.66.39.12.75.42.976.9 1.034-.676 1.034-.676 1.755-1.125-.27-.42-.404-.601-.586-.78-.63-.705-1.469-1.065-2.834-1.034l-.705.089c-.676.165-1.32.525-1.71 1.005-1.14 1.291-.811 3.541.569 4.471 1.365 1.02 3.361 1.244 3.616 2.205.24 1.17-.87 1.545-1.966 1.41-.811-.18-1.26-.586-1.755-1.336l-1.83 1.051c.21.48.45.689.81 1.109 1.74 1.756 6.09 1.666 6.871-1.004.029-.09.24-.705.074-1.65l.046.067zm-8.983-7.245h-2.248c0 1.938-.009 3.864-.009 5.805 0 1.232.063 2.363-.138 2.711-.33.689-1.18.601-1.566.48-.396-.196-.597-.466-.83-.855-.063-.105-.11-.196-.127-.196l-1.825 1.125c.305.63.75 1.172 1.324 1.517.855.51 2.004.675 3.207.405.783-.226 1.458-.691 1.811-1.411.51-.93.402-2.07.397-3.346.012-2.054 0-4.109 0-6.179l.004-.056z"></path></svg><span>JavaScript</span></li><li class="stack__item"><svg class="tech-icon" width="24" height="24" viewBox="0 0 24 24" fill="#61DAFB" aria-hidden="true" focusable="false"><path d="M14.23 12.004a2.236 2.236 0 0 1-2.235 2.236 2.236 2.236 0 0 1-2.236-2.236 2.236 2.236 0 0 1 2.235-2.236 2.236 2.236 0 0 1 2.236 2.236zm2.648-10.69c-1.346 0-3.107.96-4.888 2.622-1.78-1.653-3.542-2.602-4.887-2.602-.41 0-.783.093-1.106.278-1.375.793-1.683 3.264-.973 6.365C1.98 8.917 0 10.42 0 12.004c0 1.59 1.99 3.097 5.043 4.03-.704 3.113-.39 5.588.988 6.38.32.187.69.275 1.102.275 1.345 0 3.107-.96 4.888-2.624 1.78 1.654 3.542 2.603 4.887 2.603.41 0 .783-.09 1.106-.275 1.374-.792 1.683-3.263.973-6.365C22.02 15.096 24 13.59 24 12.004c0-1.59-1.99-3.097-5.043-4.032.704-3.11.39-5.587-.988-6.38-.318-.184-.688-.277-1.092-.278zm-.005 1.09v.006c.225 0 .406.044.558.127.666.382.955 1.835.73 3.704-.054.46-.142.945-.25 1.44-.96-.236-2.006-.417-3.107-.534-.66-.905-1.345-1.727-2.035-2.447 1.592-1.48 3.087-2.292 4.105-2.295zm-9.77.02c1.012 0 2.514.808 4.11 2.28-.686.72-1.37 1.537-2.02 2.442-1.107.117-2.154.298-3.113.538-.112-.49-.195-.964-.254-1.42-.23-1.868.054-3.32.714-3.707.19-.09.4-.127.563-.132zm4.882 3.05c.455.468.91.992 1.36 1.564-.44-.02-.89-.034-1.345-.034-.46 0-.915.01-1.36.034.44-.572.895-1.096 1.345-1.565zM12 8.1c.74 0 1.477.034 2.202.093.406.582.802 1.203 1.183 1.86.372.64.71 1.29 1.018 1.946-.308.655-.646 1.31-1.013 1.95-.38.66-.773 1.288-1.18 1.87-.728.063-1.466.098-2.21.098-.74 0-1.477-.035-2.202-.093-.406-.582-.802-1.204-1.183-1.86-.372-.64-.71-1.29-1.018-1.946.303-.657.646-1.313 1.013-1.954.38-.66.773-1.286 1.18-1.868.728-.064 1.466-.098 2.21-.098zm-3.635.254c-.24.377-.48.763-.704 1.16-.225.39-.435.782-.635 1.174-.265-.656-.49-1.31-.676-1.947.64-.15 1.315-.283 2.015-.386zm7.26 0c.695.103 1.365.23 2.006.387-.18.632-.405 1.282-.66 1.933-.2-.39-.41-.783-.64-1.174-.225-.392-.465-.774-.705-1.146zm3.063.675c.484.15.944.317 1.375.498 1.732.74 2.852 1.708 2.852 2.476-.005.768-1.125 1.74-2.857 2.475-.42.18-.88.342-1.355.493-.28-.958-.646-1.956-1.1-2.98.45-1.017.81-2.01 1.085-2.964zm-13.395.004c.278.96.645 1.957 1.1 2.98-.45 1.017-.812 2.01-1.086 2.964-.484-.15-.944-.318-1.37-.5-1.732-.737-2.852-1.706-2.852-2.474 0-.768 1.12-1.742 2.852-2.476.42-.18.88-.342 1.356-.494zm11.678 4.28c.265.657.49 1.312.676 1.948-.64.157-1.316.29-2.016.39.24-.375.48-.762.705-1.158.225-.39.435-.788.636-1.18zm-9.945.02c.2.392.41.783.64 1.175.23.39.465.772.705 1.143-.695-.102-1.365-.23-2.006-.386.18-.63.406-1.282.66-1.933zM17.92 16.32c.112.493.2.968.254 1.423.23 1.868-.054 3.32-.714 3.708-.147.09-.338.128-.563.128-1.012 0-2.514-.807-4.11-2.28.686-.72 1.37-1.536 2.02-2.44 1.107-.118 2.154-.3 3.113-.54zm-11.83.01c.96.234 2.006.415 3.107.532.66.905 1.345 1.727 2.035 2.446-1.595 1.483-3.092 2.295-4.11 2.295-.22-.005-.406-.05-.553-.132-.666-.38-.955-1.834-.73-3.703.054-.46.142-.944.25-1.438zm4.56.64c.44.02.89.034 1.345.034.46 0 .915-.01 1.36-.034-.44.572-.895 1.095-1.345 1.565-.455-.47-.91-.993-1.36-1.565z"></path></svg><span>React</span></li><li class="stack__item"><svg class="tech-icon" width="24" height="24" viewBox="0 0 24 24" fill="#9135FF" aria-hidden="true" focusable="false"><path d="M13.056 23.238a.57.57 0 0 1-1.02-.355v-5.202c0-.63-.512-1.143-1.144-1.143H5.148a.57.57 0 0 1-.464-.903l3.777-5.29c.54-.753 0-1.804-.93-1.804H.57a.574.574 0 0 1-.543-.746.6.6 0 0 1 .08-.157L5.008.78a.57.57 0 0 1 .467-.24h14.589a.57.57 0 0 1 .466.903l-3.778 5.29c-.54.755 0 1.806.93 1.806h5.745c.238 0 .424.138.513.322a.56.56 0 0 1-.063.603z"></path></svg><span>Vite</span></li></ul></div><div class="tile bento__place"><p class="tile__label">Base</p><p class="bento__place-name"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-map-pin" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path><circle cx="12" cy="10" r="3"></circle></svg>Santa Catarina, Brasil</p><p class="bento__place-meta">Português · Inglês B1 · Alemão A2</p></div><a class="tile bento__cta" href="#contato"><span class="bento__cta-title">Vamos conversar<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></span><span class="bento__cta-text">Freelas, estágio ou colaboração? Me chama.</span></a></div><div class="marquee" aria-hidden="true"><div class="marquee__track"><ul class="marquee__row"><li>Front-end</li><li>HTML semântico</li><li>CSS</li><li>JavaScript</li><li>React + Vite</li><li>Acessibilidade</li><li>Design responsivo</li></ul><ul class="marquee__row"><li>Front-end</li><li>HTML semântico</li><li>CSS</li><li>JavaScript</li><li>React + Vite</li><li>Acessibilidade</li><li>Design responsivo</li></ul></div></div></section><section class="section" id="sobre" aria-labelledby="sobre-titulo"><div class="container"><header class="section-head" style="opacity:0;transform:translateY(16px)"><p class="section-head__label"><span class="section-head__index">01</span>Sobre</p><h2 class="section-head__title" id="sobre-titulo">Quem sou eu</h2></header><div class="section__body"><p class="about__manifesto"><span><span style="opacity:0.5">Sou</span> </span><span><span style="opacity:0.5">um</span> </span><span><span style="opacity:0.5">desenvolvedor</span> </span><span><span style="opacity:0.5">web</span> </span><span><span style="opacity:0.5">em</span> </span><span><span style="opacity:0.5">início</span> </span><span><span style="opacity:0.5">de</span> </span><span><span style="opacity:0.5">carreira,</span> </span><span><span style="opacity:0.5">com</span> </span><span><span style="opacity:0.5">sede</span> </span><span><span style="opacity:0.5">de</span> </span><span><span style="opacity:0.5">aprender</span> </span><span><span style="opacity:0.5">e</span> </span><span><span style="opacity:0.5">criar.</span> </span><span><span style="opacity:0.5">Acredito</span> </span><span><span style="opacity:0.5">que</span> </span><span><span style="opacity:0.5">bom</span> </span><span><span style="opacity:0.5">código</span> </span><span><span style="opacity:0.5">e</span> </span><span><span style="opacity:0.5">bom</span> </span><span><span style="opacity:0.5">design</span> </span><span><span style="opacity:0.5">andam</span> </span><span><span style="opacity:0.5">juntos.</span> </span></p><div class="about__grid"><div class="tile about__text" style="opacity:0;transform:translateY(16px)"><p>Me chamo <strong>Mauricio Renato Sarda Filho</strong>. Minha trajetória na tecnologia começou pela manutenção de hardware e edição de vídeo, e agora se expande para o universo do desenvolvimento web.</p><p>Atualmente foco no front-end, construindo interfaces semânticas, responsivas e acessíveis. Sou fluente em inglês (B1) e tenho base em alemão (A2), o que me permite consumir documentação e colaborar em projetos internacionais.</p></div><aside class="tile about__details" aria-label="Detalhes pessoais" style="opacity:0;transform:translateY(16px)"><dl class="details"><div class="details__row"><dt>Localização</dt><dd>Santa Catarina, Brasil</dd></div><div class="details__row"><dt>Disponibilidade</dt><dd><span class="status">Aberto a oportunidades</span></dd></div><div class="details__row"><dt>Idiomas</dt><dd>Português, inglês B1, alemão A2</dd></div><div class="details__row"><dt>Foco</dt><dd>Desenvolvimento front-end</dd></div></dl></aside></div></div></div></section><section class="section" id="trajetoria" aria-labelledby="trajetoria-titulo"><div class="container"><header class="section-head" style="opacity:0;transform:translateY(16px)"><p class="section-head__label"><span class="section-head__index">02</span>Trajetória</p><h2 class="section-head__title" id="trajetoria-titulo">Do hardware ao front-end</h2></header><div class="journey"><div class="journey__stage" aria-hidden="true"><div class="tile tile--accent journey__stage-inner"><div class="journey__count"><span style="opacity:1;transform:none">01</span></div><ol class="journey__index"><li class="is-active">Hardware</li><li>Vídeo</li><li>Código</li><li>Hoje</li></ol><div class="journey__meter"><span style="transform:scaleX(0)"></span></div></div></div><ol class="journey__steps"><li class="tile journey__step is-active"><p class="journey__kicker">Etapa<!-- --> <!-- -->01<!-- --> · <!-- -->Hardware</p><h3 class="journey__title">Abrindo computadores</h3><p class="journey__text">Tudo começou com diagnóstico, montagem e manutenção de PCs e notebooks. Foi ali que aprendi a entender como as coisas funcionam por dentro.</p></li><li class="tile journey__step"><p class="journey__kicker">Etapa<!-- --> <!-- -->02<!-- --> · <!-- -->Vídeo</p><h3 class="journey__title">Contando histórias em vídeo</h3><p class="journey__text">No Adobe Premiere Pro vieram os cortes, transições e animações. Editar vídeo me ensinou ritmo e atenção aos detalhes.</p></li><li class="tile journey__step"><p class="journey__kicker">Etapa<!-- --> <!-- -->03<!-- --> · <!-- -->Código</p><h3 class="journey__title">As primeiras linhas de código</h3><p class="journey__text">No curso de Front-End da SCTEC criei o SkillMatch JS, usando classes, closures, Promises e async/await para comparar candidatos e vagas.</p></li><li class="tile journey__step"><p class="journey__kicker">Etapa<!-- --> <!-- -->04<!-- --> · <!-- -->Hoje</p><h3 class="journey__title">Interfaces para pessoas</h3><p class="journey__text">Hoje construo interfaces semânticas, responsivas e acessíveis, e dei os primeiros passos com React + Vite no app Ponto.</p></li></ol></div></div></section><section class="section" id="habilidades" aria-labelledby="habilidades-titulo"><div class="container"><header class="section-head" style="opacity:0;transform:translateY(16px)"><p class="section-head__label"><span class="section-head__index">03</span>Habilidades</p><h2 class="section-head__title" id="habilidades-titulo">O que eu sei fazer</h2></header><ul class="skills" role="list"><li class="tile skill" style="opacity:0;transform:translateY(16px)"><div class="skill__top"><span class="skill__icons"><span class="skill__icon"><svg class="tech-icon" width="22" height="22" viewBox="0 0 24 24" fill="#E34F26" aria-hidden="true" focusable="false"><path d="M1.5 0h21l-1.91 21.563L11.977 24l-8.564-2.438L1.5 0zm7.031 9.75l-.232-2.718 10.059.003.23-2.622L5.412 4.41l.698 8.01h9.126l-.326 3.426-2.91.804-2.955-.81-.188-2.11H6.248l.33 4.171L12 19.351l5.379-1.443.744-8.157H8.531z"></path></svg></span></span><p class="chip"><span class="sr-only">Nível<!-- -->: </span>Iniciante</p></div><h3 class="skill__name">HTML5</h3><p class="skill__description">Estruturas semânticas, acessibilidade e design responsivo.</p><span class="skill__bar" aria-hidden="true"><span style="transform:scaleX(0)"></span></span></li><li class="tile skill" style="opacity:0;transform:translateY(16px)"><div class="skill__top"><span class="skill__icons"><span class="skill__icon"><svg class="tech-icon" width="22" height="22" viewBox="0 0 24 24" fill="#663399" aria-hidden="true" focusable="false"><path d="M0 0v20.16A3.84 3.84 0 0 0 3.84 24h16.32A3.84 3.84 0 0 0 24 20.16V3.84A3.84 3.84 0 0 0 20.16 0Zm14.256 13.08c1.56 0 2.28 1.08 2.304 2.64h-1.608c.024-.288-.048-.6-.144-.84-.096-.192-.288-.264-.552-.264-.456 0-.696.264-.696.84-.024.576.288.888.768 1.08.72.288 1.608.744 1.92 1.296q.432.648.432 1.656c0 1.608-.912 2.592-2.496 2.592-1.656 0-2.4-1.032-2.424-2.688h1.68c0 .792.264 1.176.792 1.176.264 0 .456-.072.552-.24.192-.312.24-1.176-.048-1.512-.312-.408-.912-.6-1.32-.816q-.828-.396-1.224-.936c-.24-.36-.36-.888-.36-1.536 0-1.44.936-2.472 2.424-2.448m5.4 0c1.584 0 2.304 1.08 2.328 2.64h-1.608c0-.288-.048-.6-.168-.84-.096-.192-.264-.264-.528-.264-.48 0-.72.264-.72.84s.288.888.792 1.08c.696.288 1.608.744 1.92 1.296.264.432.408.984.408 1.656.024 1.608-.888 2.592-2.472 2.592-1.68 0-2.424-1.056-2.448-2.688h1.68c0 .744.264 1.176.792 1.176.264 0 .456-.072.552-.24.216-.312.264-1.176-.048-1.512-.288-.408-.888-.6-1.32-.816-.552-.264-.96-.576-1.2-.936s-.36-.888-.36-1.536c-.024-1.44.912-2.472 2.4-2.448m-11.031.018c.711-.006 1.419.198 1.839.63.432.432.672 1.128.648 1.992H9.336c.024-.456-.096-.792-.432-.96-.312-.144-.768-.048-.888.24-.12.264-.192.576-.168.864v3.504c0 .744.264 1.128.768 1.128a.65.65 0 0 0 .552-.264c.168-.24.192-.552.168-.84h1.776c.096 1.632-.984 2.712-2.568 2.688-1.536 0-2.496-.864-2.472-2.472v-4.032c0-.816.24-1.44.696-1.848.432-.408 1.146-.624 1.857-.63"></path></svg></span></span><p class="chip"><span class="sr-only">Nível<!-- -->: </span>Iniciante</p></div><h3 class="skill__name">CSS3</h3><p class="skill__description">Flexbox, Grid, animações CSS e design responsivo.</p><span class="skill__bar" aria-hidden="true"><span style="transform:scaleX(0)"></span></span></li><li class="tile skill" style="opacity:0;transform:translateY(16px)"><div class="skill__top"><span class="skill__icons"><span class="skill__icon"><svg class="tech-icon" width="22" height="22" viewBox="0 0 24 24" fill="#F7DF1E" aria-hidden="true" focusable="false"><path d="M0 0h24v24H0V0zm22.034 18.276c-.175-1.095-.888-2.015-3.003-2.873-.736-.345-1.554-.585-1.797-1.14-.091-.33-.105-.51-.046-.705.15-.646.915-.84 1.515-.66.39.12.75.42.976.9 1.034-.676 1.034-.676 1.755-1.125-.27-.42-.404-.601-.586-.78-.63-.705-1.469-1.065-2.834-1.034l-.705.089c-.676.165-1.32.525-1.71 1.005-1.14 1.291-.811 3.541.569 4.471 1.365 1.02 3.361 1.244 3.616 2.205.24 1.17-.87 1.545-1.966 1.41-.811-.18-1.26-.586-1.755-1.336l-1.83 1.051c.21.48.45.689.81 1.109 1.74 1.756 6.09 1.666 6.871-1.004.029-.09.24-.705.074-1.65l.046.067zm-8.983-7.245h-2.248c0 1.938-.009 3.864-.009 5.805 0 1.232.063 2.363-.138 2.711-.33.689-1.18.601-1.566.48-.396-.196-.597-.466-.83-.855-.063-.105-.11-.196-.127-.196l-1.825 1.125c.305.63.75 1.172 1.324 1.517.855.51 2.004.675 3.207.405.783-.226 1.458-.691 1.811-1.411.51-.93.402-2.07.397-3.346.012-2.054 0-4.109 0-6.179l.004-.056z"></path></svg></span></span><p class="chip"><span class="sr-only">Nível<!-- -->: </span>Básico</p></div><h3 class="skill__name">JavaScript</h3><p class="skill__description">Criação de funções, callbacks e sistemas.</p><span class="skill__bar" aria-hidden="true"><span style="transform:scaleX(0)"></span></span></li><li class="tile skill" style="opacity:0;transform:translateY(16px)"><div class="skill__top"><span class="skill__icons"><span class="skill__icon"><svg class="tech-icon" width="22" height="22" viewBox="0 0 24 24" fill="#61DAFB" aria-hidden="true" focusable="false"><path d="M14.23 12.004a2.236 2.236 0 0 1-2.235 2.236 2.236 2.236 0 0 1-2.236-2.236 2.236 2.236 0 0 1 2.235-2.236 2.236 2.236 0 0 1 2.236 2.236zm2.648-10.69c-1.346 0-3.107.96-4.888 2.622-1.78-1.653-3.542-2.602-4.887-2.602-.41 0-.783.093-1.106.278-1.375.793-1.683 3.264-.973 6.365C1.98 8.917 0 10.42 0 12.004c0 1.59 1.99 3.097 5.043 4.03-.704 3.113-.39 5.588.988 6.38.32.187.69.275 1.102.275 1.345 0 3.107-.96 4.888-2.624 1.78 1.654 3.542 2.603 4.887 2.603.41 0 .783-.09 1.106-.275 1.374-.792 1.683-3.263.973-6.365C22.02 15.096 24 13.59 24 12.004c0-1.59-1.99-3.097-5.043-4.032.704-3.11.39-5.587-.988-6.38-.318-.184-.688-.277-1.092-.278zm-.005 1.09v.006c.225 0 .406.044.558.127.666.382.955 1.835.73 3.704-.054.46-.142.945-.25 1.44-.96-.236-2.006-.417-3.107-.534-.66-.905-1.345-1.727-2.035-2.447 1.592-1.48 3.087-2.292 4.105-2.295zm-9.77.02c1.012 0 2.514.808 4.11 2.28-.686.72-1.37 1.537-2.02 2.442-1.107.117-2.154.298-3.113.538-.112-.49-.195-.964-.254-1.42-.23-1.868.054-3.32.714-3.707.19-.09.4-.127.563-.132zm4.882 3.05c.455.468.91.992 1.36 1.564-.44-.02-.89-.034-1.345-.034-.46 0-.915.01-1.36.034.44-.572.895-1.096 1.345-1.565zM12 8.1c.74 0 1.477.034 2.202.093.406.582.802 1.203 1.183 1.86.372.64.71 1.29 1.018 1.946-.308.655-.646 1.31-1.013 1.95-.38.66-.773 1.288-1.18 1.87-.728.063-1.466.098-2.21.098-.74 0-1.477-.035-2.202-.093-.406-.582-.802-1.204-1.183-1.86-.372-.64-.71-1.29-1.018-1.946.303-.657.646-1.313 1.013-1.954.38-.66.773-1.286 1.18-1.868.728-.064 1.466-.098 2.21-.098zm-3.635.254c-.24.377-.48.763-.704 1.16-.225.39-.435.782-.635 1.174-.265-.656-.49-1.31-.676-1.947.64-.15 1.315-.283 2.015-.386zm7.26 0c.695.103 1.365.23 2.006.387-.18.632-.405 1.282-.66 1.933-.2-.39-.41-.783-.64-1.174-.225-.392-.465-.774-.705-1.146zm3.063.675c.484.15.944.317 1.375.498 1.732.74 2.852 1.708 2.852 2.476-.005.768-1.125 1.74-2.857 2.475-.42.18-.88.342-1.355.493-.28-.958-.646-1.956-1.1-2.98.45-1.017.81-2.01 1.085-2.964zm-13.395.004c.278.96.645 1.957 1.1 2.98-.45 1.017-.812 2.01-1.086 2.964-.484-.15-.944-.318-1.37-.5-1.732-.737-2.852-1.706-2.852-2.474 0-.768 1.12-1.742 2.852-2.476.42-.18.88-.342 1.356-.494zm11.678 4.28c.265.657.49 1.312.676 1.948-.64.157-1.316.29-2.016.39.24-.375.48-.762.705-1.158.225-.39.435-.788.636-1.18zm-9.945.02c.2.392.41.783.64 1.175.23.39.465.772.705 1.143-.695-.102-1.365-.23-2.006-.386.18-.63.406-1.282.66-1.933zM17.92 16.32c.112.493.2.968.254 1.423.23 1.868-.054 3.32-.714 3.708-.147.09-.338.128-.563.128-1.012 0-2.514-.807-4.11-2.28.686-.72 1.37-1.536 2.02-2.44 1.107-.118 2.154-.3 3.113-.54zm-11.83.01c.96.234 2.006.415 3.107.532.66.905 1.345 1.727 2.035 2.446-1.595 1.483-3.092 2.295-4.11 2.295-.22-.005-.406-.05-.553-.132-.666-.38-.955-1.834-.73-3.703.054-.46.142-.944.25-1.438zm4.56.64c.44.02.89.034 1.345.034.46 0 .915-.01 1.36-.034-.44.572-.895 1.095-1.345 1.565-.455-.47-.91-.993-1.36-1.565z"></path></svg></span><span class="skill__icon"><svg class="tech-icon" width="22" height="22" viewBox="0 0 24 24" fill="#9135FF" aria-hidden="true" focusable="false"><path d="M13.056 23.238a.57.57 0 0 1-1.02-.355v-5.202c0-.63-.512-1.143-1.144-1.143H5.148a.57.57 0 0 1-.464-.903l3.777-5.29c.54-.753 0-1.804-.93-1.804H.57a.574.574 0 0 1-.543-.746.6.6 0 0 1 .08-.157L5.008.78a.57.57 0 0 1 .467-.24h14.589a.57.57 0 0 1 .466.903l-3.778 5.29c-.54.755 0 1.806.93 1.806h5.745c.238 0 .424.138.513.322a.56.56 0 0 1-.063.603z"></path></svg></span></span><p class="chip"><span class="sr-only">Nível<!-- -->: </span>Iniciante</p></div><h3 class="skill__name">React + Vite</h3><p class="skill__description">Primeiros passos, aplicados no app Ponto.</p><span class="skill__bar" aria-hidden="true"><span style="transform:scaleX(0)"></span></span></li><li class="tile skill" style="opacity:0;transform:translateY(16px)"><div class="skill__top"><span class="skill__icons"><span class="skill__icon"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-clapperboard tech-icon" aria-hidden="true"><path d="m12.296 3.464 3.02 3.956"></path><path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3z"></path><path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><path d="m6.18 5.276 3.1 3.899"></path></svg></span></span><p class="chip"><span class="sr-only">Nível<!-- -->: </span>Iniciante</p></div><h3 class="skill__name">Edição de vídeo</h3><p class="skill__description">Cortes, animações, transições e edições no Adobe Premiere Pro.</p><span class="skill__bar" aria-hidden="true"><span style="transform:scaleX(0)"></span></span></li><li class="tile skill" style="opacity:0;transform:translateY(16px)"><div class="skill__top"><span class="skill__icons"><span class="skill__icon"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-cpu tech-icon" aria-hidden="true"><path d="M12 20v2"></path><path d="M12 2v2"></path><path d="M17 20v2"></path><path d="M17 2v2"></path><path d="M2 12h2"></path><path d="M2 17h2"></path><path d="M2 7h2"></path><path d="M20 12h2"></path><path d="M20 17h2"></path><path d="M20 7h2"></path><path d="M7 20v2"></path><path d="M7 2v2"></path><rect x="4" y="4" width="16" height="16" rx="2"></rect><rect x="8" y="8" width="8" height="8" rx="1"></rect></svg></span></span><p class="chip"><span class="sr-only">Nível<!-- -->: </span>Intermediário</p></div><h3 class="skill__name">Manutenção de PCs</h3><p class="skill__description">Hardware, diagnóstico, montagem e manutenção de computadores e notebooks.</p><span class="skill__bar" aria-hidden="true"><span style="transform:scaleX(0)"></span></span></li><li class="tile skill" style="opacity:0;transform:translateY(16px)"><div class="skill__top"><span class="skill__icons"><span class="skill__icon"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-languages tech-icon" aria-hidden="true"><path d="m5 8 6 6"></path><path d="m4 14 6-6 2-3"></path><path d="M2 5h12"></path><path d="M7 2h1"></path><path d="m22 22-5-10-5 10"></path><path d="M14 18h6"></path></svg></span></span><p class="chip"><span class="sr-only">Nível<!-- -->: </span>Intermediário</p></div><h3 class="skill__name">Inglês B1</h3><p class="skill__description">Leitura de documentação, comunicação escrita e colaboração técnica.</p><span class="skill__bar" aria-hidden="true"><span style="transform:scaleX(0)"></span></span></li></ul></div></section><section class="projects" id="projetos" aria-labelledby="projetos-titulo"><div class="projects__sticky"><div class="container projects__head"><header class="section-head" style="opacity:0;transform:translateY(16px)"><p class="section-head__label"><span class="section-head__index">04</span>Projetos</p><h2 class="section-head__title" id="projetos-titulo">O que eu construí</h2></header><p class="projects__hint" aria-hidden="true">Role para ver mais<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></p></div><ul class="projects__track" role="list"><li class="projects__item" data-track-item="true"><article class="tile project" aria-labelledby="projeto-portfolio"><div class="project__media"><picture><source type="image/avif" srcSet="/assets/portfolio-480-BHecRXL3.avif 480w, /assets/portfolio-800-m61N0PAM.avif 800w" sizes="(min-width: 960px) 520px, 90vw"/><source type="image/webp" srcSet="/assets/portfolio-480-pLiyY3Bf.webp 480w, /assets/portfolio-800-XjqBeHOG.webp 800w" sizes="(min-width: 960px) 520px, 90vw"/><img src="/assets/portfolio-800-CUKFNWit.jpg" alt="Página inicial deste portfólio, com o nome Mauricio Sarda e a foto ao lado" width="800" height="500" loading="lazy" decoding="async"/></picture></div><div class="project__meta"><span class="project__number">01</span><span>Site pessoal</span></div><h3 class="project__title" id="projeto-portfolio">Portfólio</h3><p class="project__description">Este site. Reconstruído em React + Vite com narrativa guiada pela rolagem, tema claro e escuro, páginas pré-renderizadas por idioma e foco em desempenho e acessibilidade.</p><ul class="project__tech" role="list" aria-label="Tecnologias"><li class="chip"><svg class="tech-icon" width="14" height="14" viewBox="0 0 24 24" fill="#61DAFB" aria-hidden="true" focusable="false"><path d="M14.23 12.004a2.236 2.236 0 0 1-2.235 2.236 2.236 2.236 0 0 1-2.236-2.236 2.236 2.236 0 0 1 2.235-2.236 2.236 2.236 0 0 1 2.236 2.236zm2.648-10.69c-1.346 0-3.107.96-4.888 2.622-1.78-1.653-3.542-2.602-4.887-2.602-.41 0-.783.093-1.106.278-1.375.793-1.683 3.264-.973 6.365C1.98 8.917 0 10.42 0 12.004c0 1.59 1.99 3.097 5.043 4.03-.704 3.113-.39 5.588.988 6.38.32.187.69.275 1.102.275 1.345 0 3.107-.96 4.888-2.624 1.78 1.654 3.542 2.603 4.887 2.603.41 0 .783-.09 1.106-.275 1.374-.792 1.683-3.263.973-6.365C22.02 15.096 24 13.59 24 12.004c0-1.59-1.99-3.097-5.043-4.032.704-3.11.39-5.587-.988-6.38-.318-.184-.688-.277-1.092-.278zm-.005 1.09v.006c.225 0 .406.044.558.127.666.382.955 1.835.73 3.704-.054.46-.142.945-.25 1.44-.96-.236-2.006-.417-3.107-.534-.66-.905-1.345-1.727-2.035-2.447 1.592-1.48 3.087-2.292 4.105-2.295zm-9.77.02c1.012 0 2.514.808 4.11 2.28-.686.72-1.37 1.537-2.02 2.442-1.107.117-2.154.298-3.113.538-.112-.49-.195-.964-.254-1.42-.23-1.868.054-3.32.714-3.707.19-.09.4-.127.563-.132zm4.882 3.05c.455.468.91.992 1.36 1.564-.44-.02-.89-.034-1.345-.034-.46 0-.915.01-1.36.034.44-.572.895-1.096 1.345-1.565zM12 8.1c.74 0 1.477.034 2.202.093.406.582.802 1.203 1.183 1.86.372.64.71 1.29 1.018 1.946-.308.655-.646 1.31-1.013 1.95-.38.66-.773 1.288-1.18 1.87-.728.063-1.466.098-2.21.098-.74 0-1.477-.035-2.202-.093-.406-.582-.802-1.204-1.183-1.86-.372-.64-.71-1.29-1.018-1.946.303-.657.646-1.313 1.013-1.954.38-.66.773-1.286 1.18-1.868.728-.064 1.466-.098 2.21-.098zm-3.635.254c-.24.377-.48.763-.704 1.16-.225.39-.435.782-.635 1.174-.265-.656-.49-1.31-.676-1.947.64-.15 1.315-.283 2.015-.386zm7.26 0c.695.103 1.365.23 2.006.387-.18.632-.405 1.282-.66 1.933-.2-.39-.41-.783-.64-1.174-.225-.392-.465-.774-.705-1.146zm3.063.675c.484.15.944.317 1.375.498 1.732.74 2.852 1.708 2.852 2.476-.005.768-1.125 1.74-2.857 2.475-.42.18-.88.342-1.355.493-.28-.958-.646-1.956-1.1-2.98.45-1.017.81-2.01 1.085-2.964zm-13.395.004c.278.96.645 1.957 1.1 2.98-.45 1.017-.812 2.01-1.086 2.964-.484-.15-.944-.318-1.37-.5-1.732-.737-2.852-1.706-2.852-2.474 0-.768 1.12-1.742 2.852-2.476.42-.18.88-.342 1.356-.494zm11.678 4.28c.265.657.49 1.312.676 1.948-.64.157-1.316.29-2.016.39.24-.375.48-.762.705-1.158.225-.39.435-.788.636-1.18zm-9.945.02c.2.392.41.783.64 1.175.23.39.465.772.705 1.143-.695-.102-1.365-.23-2.006-.386.18-.63.406-1.282.66-1.933zM17.92 16.32c.112.493.2.968.254 1.423.23 1.868-.054 3.32-.714 3.708-.147.09-.338.128-.563.128-1.012 0-2.514-.807-4.11-2.28.686-.72 1.37-1.536 2.02-2.44 1.107-.118 2.154-.3 3.113-.54zm-11.83.01c.96.234 2.006.415 3.107.532.66.905 1.345 1.727 2.035 2.446-1.595 1.483-3.092 2.295-4.11 2.295-.22-.005-.406-.05-.553-.132-.666-.38-.955-1.834-.73-3.703.054-.46.142-.944.25-1.438zm4.56.64c.44.02.89.034 1.345.034.46 0 .915-.01 1.36-.034-.44.572-.895 1.095-1.345 1.565-.455-.47-.91-.993-1.36-1.565z"></path></svg>React</li><li class="chip"><svg class="tech-icon" width="14" height="14" viewBox="0 0 24 24" fill="#9135FF" aria-hidden="true" focusable="false"><path d="M13.056 23.238a.57.57 0 0 1-1.02-.355v-5.202c0-.63-.512-1.143-1.144-1.143H5.148a.57.57 0 0 1-.464-.903l3.777-5.29c.54-.753 0-1.804-.93-1.804H.57a.574.574 0 0 1-.543-.746.6.6 0 0 1 .08-.157L5.008.78a.57.57 0 0 1 .467-.24h14.589a.57.57 0 0 1 .466.903l-3.778 5.29c-.54.755 0 1.806.93 1.806h5.745c.238 0 .424.138.513.322a.56.56 0 0 1-.063.603z"></path></svg>Vite</li><li class="chip"><svg class="tech-icon" width="14" height="14" viewBox="0 0 24 24" fill="#663399" aria-hidden="true" focusable="false"><path d="M0 0v20.16A3.84 3.84 0 0 0 3.84 24h16.32A3.84 3.84 0 0 0 24 20.16V3.84A3.84 3.84 0 0 0 20.16 0Zm14.256 13.08c1.56 0 2.28 1.08 2.304 2.64h-1.608c.024-.288-.048-.6-.144-.84-.096-.192-.288-.264-.552-.264-.456 0-.696.264-.696.84-.024.576.288.888.768 1.08.72.288 1.608.744 1.92 1.296q.432.648.432 1.656c0 1.608-.912 2.592-2.496 2.592-1.656 0-2.4-1.032-2.424-2.688h1.68c0 .792.264 1.176.792 1.176.264 0 .456-.072.552-.24.192-.312.24-1.176-.048-1.512-.312-.408-.912-.6-1.32-.816q-.828-.396-1.224-.936c-.24-.36-.36-.888-.36-1.536 0-1.44.936-2.472 2.424-2.448m5.4 0c1.584 0 2.304 1.08 2.328 2.64h-1.608c0-.288-.048-.6-.168-.84-.096-.192-.264-.264-.528-.264-.48 0-.72.264-.72.84s.288.888.792 1.08c.696.288 1.608.744 1.92 1.296.264.432.408.984.408 1.656.024 1.608-.888 2.592-2.472 2.592-1.68 0-2.424-1.056-2.448-2.688h1.68c0 .744.264 1.176.792 1.176.264 0 .456-.072.552-.24.216-.312.264-1.176-.048-1.512-.288-.408-.888-.6-1.32-.816-.552-.264-.96-.576-1.2-.936s-.36-.888-.36-1.536c-.024-1.44.912-2.472 2.4-2.448m-11.031.018c.711-.006 1.419.198 1.839.63.432.432.672 1.128.648 1.992H9.336c.024-.456-.096-.792-.432-.96-.312-.144-.768-.048-.888.24-.12.264-.192.576-.168.864v3.504c0 .744.264 1.128.768 1.128a.65.65 0 0 0 .552-.264c.168-.24.192-.552.168-.84h1.776c.096 1.632-.984 2.712-2.568 2.688-1.536 0-2.496-.864-2.472-2.472v-4.032c0-.816.24-1.44.696-1.848.432-.408 1.146-.624 1.857-.63"></path></svg>CSS</li></ul><ul class="project__links" role="list"><li><a class="text-link" href="https://github.com/fleche12rsk/meu-portifolio-react" target="_blank" rel="noopener noreferrer">Código<span class="sr-only"> <!-- -->(<!-- -->Portfólio<!-- -->, <!-- -->abre em nova aba<!-- -->)</span><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a></li></ul></article></li><li class="projects__item" data-track-item="true"><article class="tile project" aria-labelledby="projeto-ponto"><div class="project__media"><picture><source type="image/avif" srcSet="/assets/ponto-480-DD_dtXfd.avif 480w, /assets/ponto-800-C6CFR39u.avif 800w" sizes="(min-width: 960px) 520px, 90vw"/><source type="image/webp" srcSet="/assets/ponto-480-BvlHTpPK.webp 480w, /assets/ponto-800-BtrCtZJB.webp 800w" sizes="(min-width: 960px) 520px, 90vw"/><img src="/assets/ponto-800-OdEmbFu0.jpg" alt="Três telas do app Ponto: resumo do mês por cliente, cronômetro em andamento e lista de clientes" width="800" height="500" loading="lazy" decoding="async"/></picture></div><div class="project__meta"><span class="project__number">02</span><span>App · Android e web</span></div><h3 class="project__title" id="projeto-ponto">Ponto</h3><p class="project__description">Controle de tempo para freelancers: um cronômetro que vira dinheiro. Aperta play quando começa e, no fim do mês, gera um PDF para mandar junto da cobrança. Funciona offline, sem login.</p><ul class="project__tech" role="list" aria-label="Tecnologias"><li class="chip"><svg class="tech-icon" width="14" height="14" viewBox="0 0 24 24" fill="#61DAFB" aria-hidden="true" focusable="false"><path d="M14.23 12.004a2.236 2.236 0 0 1-2.235 2.236 2.236 2.236 0 0 1-2.236-2.236 2.236 2.236 0 0 1 2.235-2.236 2.236 2.236 0 0 1 2.236 2.236zm2.648-10.69c-1.346 0-3.107.96-4.888 2.622-1.78-1.653-3.542-2.602-4.887-2.602-.41 0-.783.093-1.106.278-1.375.793-1.683 3.264-.973 6.365C1.98 8.917 0 10.42 0 12.004c0 1.59 1.99 3.097 5.043 4.03-.704 3.113-.39 5.588.988 6.38.32.187.69.275 1.102.275 1.345 0 3.107-.96 4.888-2.624 1.78 1.654 3.542 2.603 4.887 2.603.41 0 .783-.09 1.106-.275 1.374-.792 1.683-3.263.973-6.365C22.02 15.096 24 13.59 24 12.004c0-1.59-1.99-3.097-5.043-4.032.704-3.11.39-5.587-.988-6.38-.318-.184-.688-.277-1.092-.278zm-.005 1.09v.006c.225 0 .406.044.558.127.666.382.955 1.835.73 3.704-.054.46-.142.945-.25 1.44-.96-.236-2.006-.417-3.107-.534-.66-.905-1.345-1.727-2.035-2.447 1.592-1.48 3.087-2.292 4.105-2.295zm-9.77.02c1.012 0 2.514.808 4.11 2.28-.686.72-1.37 1.537-2.02 2.442-1.107.117-2.154.298-3.113.538-.112-.49-.195-.964-.254-1.42-.23-1.868.054-3.32.714-3.707.19-.09.4-.127.563-.132zm4.882 3.05c.455.468.91.992 1.36 1.564-.44-.02-.89-.034-1.345-.034-.46 0-.915.01-1.36.034.44-.572.895-1.096 1.345-1.565zM12 8.1c.74 0 1.477.034 2.202.093.406.582.802 1.203 1.183 1.86.372.64.71 1.29 1.018 1.946-.308.655-.646 1.31-1.013 1.95-.38.66-.773 1.288-1.18 1.87-.728.063-1.466.098-2.21.098-.74 0-1.477-.035-2.202-.093-.406-.582-.802-1.204-1.183-1.86-.372-.64-.71-1.29-1.018-1.946.303-.657.646-1.313 1.013-1.954.38-.66.773-1.286 1.18-1.868.728-.064 1.466-.098 2.21-.098zm-3.635.254c-.24.377-.48.763-.704 1.16-.225.39-.435.782-.635 1.174-.265-.656-.49-1.31-.676-1.947.64-.15 1.315-.283 2.015-.386zm7.26 0c.695.103 1.365.23 2.006.387-.18.632-.405 1.282-.66 1.933-.2-.39-.41-.783-.64-1.174-.225-.392-.465-.774-.705-1.146zm3.063.675c.484.15.944.317 1.375.498 1.732.74 2.852 1.708 2.852 2.476-.005.768-1.125 1.74-2.857 2.475-.42.18-.88.342-1.355.493-.28-.958-.646-1.956-1.1-2.98.45-1.017.81-2.01 1.085-2.964zm-13.395.004c.278.96.645 1.957 1.1 2.98-.45 1.017-.812 2.01-1.086 2.964-.484-.15-.944-.318-1.37-.5-1.732-.737-2.852-1.706-2.852-2.474 0-.768 1.12-1.742 2.852-2.476.42-.18.88-.342 1.356-.494zm11.678 4.28c.265.657.49 1.312.676 1.948-.64.157-1.316.29-2.016.39.24-.375.48-.762.705-1.158.225-.39.435-.788.636-1.18zm-9.945.02c.2.392.41.783.64 1.175.23.39.465.772.705 1.143-.695-.102-1.365-.23-2.006-.386.18-.63.406-1.282.66-1.933zM17.92 16.32c.112.493.2.968.254 1.423.23 1.868-.054 3.32-.714 3.708-.147.09-.338.128-.563.128-1.012 0-2.514-.807-4.11-2.28.686-.72 1.37-1.536 2.02-2.44 1.107-.118 2.154-.3 3.113-.54zm-11.83.01c.96.234 2.006.415 3.107.532.66.905 1.345 1.727 2.035 2.446-1.595 1.483-3.092 2.295-4.11 2.295-.22-.005-.406-.05-.553-.132-.666-.38-.955-1.834-.73-3.703.054-.46.142-.944.25-1.438zm4.56.64c.44.02.89.034 1.345.034.46 0 .915-.01 1.36-.034-.44.572-.895 1.095-1.345 1.565-.455-.47-.91-.993-1.36-1.565z"></path></svg>React</li><li class="chip"><svg class="tech-icon" width="14" height="14" viewBox="0 0 24 24" fill="#9135FF" aria-hidden="true" focusable="false"><path d="M13.056 23.238a.57.57 0 0 1-1.02-.355v-5.202c0-.63-.512-1.143-1.144-1.143H5.148a.57.57 0 0 1-.464-.903l3.777-5.29c.54-.753 0-1.804-.93-1.804H.57a.574.574 0 0 1-.543-.746.6.6 0 0 1 .08-.157L5.008.78a.57.57 0 0 1 .467-.24h14.589a.57.57 0 0 1 .466.903l-3.778 5.29c-.54.755 0 1.806.93 1.806h5.745c.238 0 .424.138.513.322a.56.56 0 0 1-.063.603z"></path></svg>Vite</li><li class="chip"><svg class="tech-icon" width="14" height="14" viewBox="0 0 24 24" fill="#3178C6" aria-hidden="true" focusable="false"><path d="M1.125 0C.502 0 0 .502 0 1.125v21.75C0 23.498.502 24 1.125 24h21.75c.623 0 1.125-.502 1.125-1.125V1.125C24 .502 23.498 0 22.875 0zm17.363 9.75c.612 0 1.154.037 1.627.111a6.38 6.38 0 0 1 1.306.34v2.458a3.95 3.95 0 0 0-.643-.361 5.093 5.093 0 0 0-.717-.26 5.453 5.453 0 0 0-1.426-.2c-.3 0-.573.028-.819.086a2.1 2.1 0 0 0-.623.242c-.17.104-.3.229-.393.374a.888.888 0 0 0-.14.49c0 .196.053.373.156.529.104.156.252.304.443.444s.423.276.696.41c.273.135.582.274.926.416.47.197.892.407 1.266.628.374.222.695.473.963.753.268.279.472.598.614.957.142.359.214.776.214 1.253 0 .657-.125 1.21-.373 1.656a3.033 3.033 0 0 1-1.012 1.085 4.38 4.38 0 0 1-1.487.596c-.566.12-1.163.18-1.79.18a9.916 9.916 0 0 1-1.84-.164 5.544 5.544 0 0 1-1.512-.493v-2.63a5.033 5.033 0 0 0 3.237 1.2c.333 0 .624-.03.872-.09.249-.06.456-.144.623-.25.166-.108.29-.234.373-.38a1.023 1.023 0 0 0-.074-1.089 2.12 2.12 0 0 0-.537-.5 5.597 5.597 0 0 0-.807-.444 27.72 27.72 0 0 0-1.007-.436c-.918-.383-1.602-.852-2.053-1.405-.45-.553-.676-1.222-.676-2.005 0-.614.123-1.141.369-1.582.246-.441.58-.804 1.004-1.089a4.494 4.494 0 0 1 1.47-.629 7.536 7.536 0 0 1 1.77-.201zm-15.113.188h9.563v2.166H9.506v9.646H6.789v-9.646H3.375z"></path></svg>TypeScript</li><li class="chip"><svg class="tech-icon" width="14" height="14" viewBox="0 0 24 24" fill="#119EFF" aria-hidden="true" focusable="false"><path d="M24 3.7l-5.766 5.766 5.725 5.736-3.713 3.712L5.073 3.742 8.786.03l5.736 5.726L20.284 0 24 3.7zM.029 8.785l3.713-3.713 15.173 15.173-3.713 3.714-5.732-5.726L3.7 24 0 20.285l5.754-5.764L.029 8.785z"></path></svg>Capacitor</li></ul><ul class="project__links" role="list"><li><a class="text-link" href="https://fleche12rsk.github.io/Ponto/" target="_blank" rel="noopener noreferrer">Abrir app<span class="sr-only"> <!-- -->(<!-- -->Ponto<!-- -->, <!-- -->abre em nova aba<!-- -->)</span><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a></li><li><a class="text-link" href="https://github.com/fleche12rsk/Ponto" target="_blank" rel="noopener noreferrer">Código<span class="sr-only"> <!-- -->(<!-- -->Ponto<!-- -->, <!-- -->abre em nova aba<!-- -->)</span><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a></li></ul></article></li><li class="projects__item" data-track-item="true"><article class="tile project" aria-labelledby="projeto-skillmatch"><div class="project__media"><div class="console" aria-hidden="true"><p>=== SkillMatch-JS ===</p><p>Verificando vagas disponíveis...</p><p>Análise de compatibilidade concluída!</p><p>Compatibilidade: <b>75%</b></p><p>Habilidades faltantes: React, Git</p><p class="console__cursor"></p></div></div><div class="project__meta"><span class="project__number">03</span><span>Primeiro projeto</span></div><h3 class="project__title" id="projeto-skillmatch">SkillMatch JS</h3><p class="project__description">Desenvolvido no curso de Front-End da SCTEC. Analisa o candidato e a vaga e indica o percentual de compatibilidade, as habilidades faltantes e o que estudar a seguir.</p><ul class="project__tech" role="list" aria-label="Tecnologias"><li class="chip"><svg class="tech-icon" width="14" height="14" viewBox="0 0 24 24" fill="#F7DF1E" aria-hidden="true" focusable="false"><path d="M0 0h24v24H0V0zm22.034 18.276c-.175-1.095-.888-2.015-3.003-2.873-.736-.345-1.554-.585-1.797-1.14-.091-.33-.105-.51-.046-.705.15-.646.915-.84 1.515-.66.39.12.75.42.976.9 1.034-.676 1.034-.676 1.755-1.125-.27-.42-.404-.601-.586-.78-.63-.705-1.469-1.065-2.834-1.034l-.705.089c-.676.165-1.32.525-1.71 1.005-1.14 1.291-.811 3.541.569 4.471 1.365 1.02 3.361 1.244 3.616 2.205.24 1.17-.87 1.545-1.966 1.41-.811-.18-1.26-.586-1.755-1.336l-1.83 1.051c.21.48.45.689.81 1.109 1.74 1.756 6.09 1.666 6.871-1.004.029-.09.24-.705.074-1.65l.046.067zm-8.983-7.245h-2.248c0 1.938-.009 3.864-.009 5.805 0 1.232.063 2.363-.138 2.711-.33.689-1.18.601-1.566.48-.396-.196-.597-.466-.83-.855-.063-.105-.11-.196-.127-.196l-1.825 1.125c.305.63.75 1.172 1.324 1.517.855.51 2.004.675 3.207.405.783-.226 1.458-.691 1.811-1.411.51-.93.402-2.07.397-3.346.012-2.054 0-4.109 0-6.179l.004-.056z"></path></svg>JavaScript</li></ul><ul class="project__links" role="list"><li><a class="text-link" href="https://github.com/fleche12rsk/SkillMatch-JS" target="_blank" rel="noopener noreferrer">Código<span class="sr-only"> <!-- -->(<!-- -->SkillMatch JS<!-- -->, <!-- -->abre em nova aba<!-- -->)</span><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a></li></ul></article></li><li class="projects__item" data-track-item="true"><article class="tile project" aria-labelledby="projeto-salon-1"><div class="project__media"><picture><source type="image/avif" srcSet="/assets/landing-page-01-480-C8oQzPZY.avif 480w, /assets/landing-page-01-800-C2l75xJ-.avif 800w" sizes="(min-width: 960px) 520px, 90vw"/><source type="image/webp" srcSet="/assets/landing-page-01-480-BOPFqnp3.webp 480w, /assets/landing-page-01-800--PBXSfEE.webp 800w" sizes="(min-width: 960px) 520px, 90vw"/><img src="/assets/landing-page-01-800-q_4_T5Su.jpg" alt="Landing page de terapia capilar, em tons de rosa, com o título “A essência da vida corre nos seus fios”" width="800" height="500" loading="lazy" decoding="async"/></picture></div><div class="project__meta"><span class="project__number">04</span><span>Landing page</span></div><h3 class="project__title" id="projeto-salon-1">Salão de beleza</h3><p class="project__description">Landing page com design responsivo e interatividade, criada para uma experiência atraente e imersiva.</p><ul class="project__tech" role="list" aria-label="Tecnologias"><li class="chip"><svg class="tech-icon" width="14" height="14" viewBox="0 0 24 24" fill="#E34F26" aria-hidden="true" focusable="false"><path d="M1.5 0h21l-1.91 21.563L11.977 24l-8.564-2.438L1.5 0zm7.031 9.75l-.232-2.718 10.059.003.23-2.622L5.412 4.41l.698 8.01h9.126l-.326 3.426-2.91.804-2.955-.81-.188-2.11H6.248l.33 4.171L12 19.351l5.379-1.443.744-8.157H8.531z"></path></svg>HTML</li><li class="chip"><svg class="tech-icon" width="14" height="14" viewBox="0 0 24 24" fill="#663399" aria-hidden="true" focusable="false"><path d="M0 0v20.16A3.84 3.84 0 0 0 3.84 24h16.32A3.84 3.84 0 0 0 24 20.16V3.84A3.84 3.84 0 0 0 20.16 0Zm14.256 13.08c1.56 0 2.28 1.08 2.304 2.64h-1.608c.024-.288-.048-.6-.144-.84-.096-.192-.288-.264-.552-.264-.456 0-.696.264-.696.84-.024.576.288.888.768 1.08.72.288 1.608.744 1.92 1.296q.432.648.432 1.656c0 1.608-.912 2.592-2.496 2.592-1.656 0-2.4-1.032-2.424-2.688h1.68c0 .792.264 1.176.792 1.176.264 0 .456-.072.552-.24.192-.312.24-1.176-.048-1.512-.312-.408-.912-.6-1.32-.816q-.828-.396-1.224-.936c-.24-.36-.36-.888-.36-1.536 0-1.44.936-2.472 2.424-2.448m5.4 0c1.584 0 2.304 1.08 2.328 2.64h-1.608c0-.288-.048-.6-.168-.84-.096-.192-.264-.264-.528-.264-.48 0-.72.264-.72.84s.288.888.792 1.08c.696.288 1.608.744 1.92 1.296.264.432.408.984.408 1.656.024 1.608-.888 2.592-2.472 2.592-1.68 0-2.424-1.056-2.448-2.688h1.68c0 .744.264 1.176.792 1.176.264 0 .456-.072.552-.24.216-.312.264-1.176-.048-1.512-.288-.408-.888-.6-1.32-.816-.552-.264-.96-.576-1.2-.936s-.36-.888-.36-1.536c-.024-1.44.912-2.472 2.4-2.448m-11.031.018c.711-.006 1.419.198 1.839.63.432.432.672 1.128.648 1.992H9.336c.024-.456-.096-.792-.432-.96-.312-.144-.768-.048-.888.24-.12.264-.192.576-.168.864v3.504c0 .744.264 1.128.768 1.128a.65.65 0 0 0 .552-.264c.168-.24.192-.552.168-.84h1.776c.096 1.632-.984 2.712-2.568 2.688-1.536 0-2.496-.864-2.472-2.472v-4.032c0-.816.24-1.44.696-1.848.432-.408 1.146-.624 1.857-.63"></path></svg>CSS</li><li class="chip"><svg class="tech-icon" width="14" height="14" viewBox="0 0 24 24" fill="#F7DF1E" aria-hidden="true" focusable="false"><path d="M0 0h24v24H0V0zm22.034 18.276c-.175-1.095-.888-2.015-3.003-2.873-.736-.345-1.554-.585-1.797-1.14-.091-.33-.105-.51-.046-.705.15-.646.915-.84 1.515-.66.39.12.75.42.976.9 1.034-.676 1.034-.676 1.755-1.125-.27-.42-.404-.601-.586-.78-.63-.705-1.469-1.065-2.834-1.034l-.705.089c-.676.165-1.32.525-1.71 1.005-1.14 1.291-.811 3.541.569 4.471 1.365 1.02 3.361 1.244 3.616 2.205.24 1.17-.87 1.545-1.966 1.41-.811-.18-1.26-.586-1.755-1.336l-1.83 1.051c.21.48.45.689.81 1.109 1.74 1.756 6.09 1.666 6.871-1.004.029-.09.24-.705.074-1.65l.046.067zm-8.983-7.245h-2.248c0 1.938-.009 3.864-.009 5.805 0 1.232.063 2.363-.138 2.711-.33.689-1.18.601-1.566.48-.396-.196-.597-.466-.83-.855-.063-.105-.11-.196-.127-.196l-1.825 1.125c.305.63.75 1.172 1.324 1.517.855.51 2.004.675 3.207.405.783-.226 1.458-.691 1.811-1.411.51-.93.402-2.07.397-3.346.012-2.054 0-4.109 0-6.179l.004-.056z"></path></svg>JavaScript</li></ul><ul class="project__links" role="list"><li><a class="text-link" href="https://fleche12rsk.github.io/landing-page-01/" target="_blank" rel="noopener noreferrer">Ver site<span class="sr-only"> <!-- -->(<!-- -->Salão de beleza<!-- -->, <!-- -->abre em nova aba<!-- -->)</span><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a></li><li><a class="text-link" href="https://github.com/fleche12rsk/landing-page-01" target="_blank" rel="noopener noreferrer">Código<span class="sr-only"> <!-- -->(<!-- -->Salão de beleza<!-- -->, <!-- -->abre em nova aba<!-- -->)</span><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a></li></ul></article></li><li class="projects__item" data-track-item="true"><article class="tile project" aria-labelledby="projeto-salon-2"><div class="project__media"><picture><source type="image/avif" srcSet="data:image/avif;base64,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 480w, /assets/landing-page-02-800-Bo-tAMv2.avif 800w" sizes="(min-width: 960px) 520px, 90vw"/><source type="image/webp" srcSet="/assets/landing-page-02-480-CwzXhIAx.webp 480w, /assets/landing-page-02-800-BCYcTvg8.webp 800w" sizes="(min-width: 960px) 520px, 90vw"/><img src="/assets/landing-page-02-800-C-1Y4BKV.jpg" alt="Landing page de salão de beleza com o título “Realce sua beleza natural”" width="800" height="500" loading="lazy" decoding="async"/></picture></div><div class="project__meta"><span class="project__number">05</span><span>Landing page</span></div><h3 class="project__title" id="projeto-salon-2">Salão de beleza v2</h3><p class="project__description">Nova versão da landing page de salão, com layout editorial, agendamento pelo WhatsApp e design responsivo.</p><ul class="project__tech" role="list" aria-label="Tecnologias"><li class="chip"><svg class="tech-icon" width="14" height="14" viewBox="0 0 24 24" fill="#E34F26" aria-hidden="true" focusable="false"><path d="M1.5 0h21l-1.91 21.563L11.977 24l-8.564-2.438L1.5 0zm7.031 9.75l-.232-2.718 10.059.003.23-2.622L5.412 4.41l.698 8.01h9.126l-.326 3.426-2.91.804-2.955-.81-.188-2.11H6.248l.33 4.171L12 19.351l5.379-1.443.744-8.157H8.531z"></path></svg>HTML</li><li class="chip"><svg class="tech-icon" width="14" height="14" viewBox="0 0 24 24" fill="#663399" aria-hidden="true" focusable="false"><path d="M0 0v20.16A3.84 3.84 0 0 0 3.84 24h16.32A3.84 3.84 0 0 0 24 20.16V3.84A3.84 3.84 0 0 0 20.16 0Zm14.256 13.08c1.56 0 2.28 1.08 2.304 2.64h-1.608c.024-.288-.048-.6-.144-.84-.096-.192-.288-.264-.552-.264-.456 0-.696.264-.696.84-.024.576.288.888.768 1.08.72.288 1.608.744 1.92 1.296q.432.648.432 1.656c0 1.608-.912 2.592-2.496 2.592-1.656 0-2.4-1.032-2.424-2.688h1.68c0 .792.264 1.176.792 1.176.264 0 .456-.072.552-.24.192-.312.24-1.176-.048-1.512-.312-.408-.912-.6-1.32-.816q-.828-.396-1.224-.936c-.24-.36-.36-.888-.36-1.536 0-1.44.936-2.472 2.424-2.448m5.4 0c1.584 0 2.304 1.08 2.328 2.64h-1.608c0-.288-.048-.6-.168-.84-.096-.192-.264-.264-.528-.264-.48 0-.72.264-.72.84s.288.888.792 1.08c.696.288 1.608.744 1.92 1.296.264.432.408.984.408 1.656.024 1.608-.888 2.592-2.472 2.592-1.68 0-2.424-1.056-2.448-2.688h1.68c0 .744.264 1.176.792 1.176.264 0 .456-.072.552-.24.216-.312.264-1.176-.048-1.512-.288-.408-.888-.6-1.32-.816-.552-.264-.96-.576-1.2-.936s-.36-.888-.36-1.536c-.024-1.44.912-2.472 2.4-2.448m-11.031.018c.711-.006 1.419.198 1.839.63.432.432.672 1.128.648 1.992H9.336c.024-.456-.096-.792-.432-.96-.312-.144-.768-.048-.888.24-.12.264-.192.576-.168.864v3.504c0 .744.264 1.128.768 1.128a.65.65 0 0 0 .552-.264c.168-.24.192-.552.168-.84h1.776c.096 1.632-.984 2.712-2.568 2.688-1.536 0-2.496-.864-2.472-2.472v-4.032c0-.816.24-1.44.696-1.848.432-.408 1.146-.624 1.857-.63"></path></svg>CSS</li><li class="chip"><svg class="tech-icon" width="14" height="14" viewBox="0 0 24 24" fill="#F7DF1E" aria-hidden="true" focusable="false"><path d="M0 0h24v24H0V0zm22.034 18.276c-.175-1.095-.888-2.015-3.003-2.873-.736-.345-1.554-.585-1.797-1.14-.091-.33-.105-.51-.046-.705.15-.646.915-.84 1.515-.66.39.12.75.42.976.9 1.034-.676 1.034-.676 1.755-1.125-.27-.42-.404-.601-.586-.78-.63-.705-1.469-1.065-2.834-1.034l-.705.089c-.676.165-1.32.525-1.71 1.005-1.14 1.291-.811 3.541.569 4.471 1.365 1.02 3.361 1.244 3.616 2.205.24 1.17-.87 1.545-1.966 1.41-.811-.18-1.26-.586-1.755-1.336l-1.83 1.051c.21.48.45.689.81 1.109 1.74 1.756 6.09 1.666 6.871-1.004.029-.09.24-.705.074-1.65l.046.067zm-8.983-7.245h-2.248c0 1.938-.009 3.864-.009 5.805 0 1.232.063 2.363-.138 2.711-.33.689-1.18.601-1.566.48-.396-.196-.597-.466-.83-.855-.063-.105-.11-.196-.127-.196l-1.825 1.125c.305.63.75 1.172 1.324 1.517.855.51 2.004.675 3.207.405.783-.226 1.458-.691 1.811-1.411.51-.93.402-2.07.397-3.346.012-2.054 0-4.109 0-6.179l.004-.056z"></path></svg>JavaScript</li></ul><ul class="project__links" role="list"><li><a class="text-link" href="https://fleche12rsk.github.io/landing-page-02/" target="_blank" rel="noopener noreferrer">Ver site<span class="sr-only"> <!-- -->(<!-- -->Salão de beleza v2<!-- -->, <!-- -->abre em nova aba<!-- -->)</span><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a></li><li><a class="text-link" href="https://github.com/fleche12rsk/landing-page-02" target="_blank" rel="noopener noreferrer">Código<span class="sr-only"> <!-- -->(<!-- -->Salão de beleza v2<!-- -->, <!-- -->abre em nova aba<!-- -->)</span><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a></li></ul></article></li></ul><div class="container projects__progress" aria-hidden="true"><span><span style="transform:scaleX(0)"></span></span></div></div></section><section class="section" id="contato" aria-labelledby="contato-titulo"><div class="container"><header class="section-head" style="opacity:0;transform:translateY(16px)"><p class="section-head__label"><span class="section-head__index">05</span>Contato</p><h2 class="section-head__title" id="contato-titulo">Vamos trabalhar juntos.</h2></header><div class="contact"><aside class="card contact__info" aria-label="Informações de contato" style="opacity:0;transform:translateY(16px)"><p class="status">Aberto a oportunidades</p><p class="contact__lead">Tem um projeto em mente? Me mande uma mensagem, respondo rápido.</p><address><ul class="contact__methods" role="list"><li><a class="contact-method" href="mailto:mauriciorenatosarda@gmail.com"><span class="contact-method__icon"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-mail" aria-hidden="true"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"></path><rect x="2" y="4" width="20" height="16" rx="2"></rect></svg></span><span class="contact-method__text"><span class="contact-method__label">E-mail</span><span class="contact-method__value">mauriciorenatosarda<!-- -->@<wbr/>gmail.com</span></span><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right contact-method__arrow" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a></li><li><a class="contact-method" href="tel:+5547933805454"><span class="contact-method__icon"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-phone" aria-hidden="true"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"></path></svg></span><span class="contact-method__text"><span class="contact-method__label">Telefone</span><span class="contact-method__value">(47) 93380-5454</span></span><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right contact-method__arrow" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a></li></ul></address><nav aria-label="Redes sociais"><p class="contact__social-label">Redes sociais</p><ul class="contact__socials" role="list"><li><a class="social-button" href="https://www.linkedin.com/in/mauricio-sarda-filho/" target="_blank" rel="noopener noreferrer"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>LinkedIn<span class="sr-only"> <!-- -->(abre em nova aba)</span></a></li><li><a class="social-button" href="https://github.com/fleche12rsk" target="_blank" rel="noopener noreferrer"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"></path></svg>GitHub<span class="sr-only"> <!-- -->(abre em nova aba)</span></a></li><li><a class="social-button" href="https://www.instagram.com/mauriciosardafilho/" target="_blank" rel="noopener noreferrer"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 2.2c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23a3.7 3.7 0 0 1-.9 1.38c-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41a3.7 3.7 0 0 1-1.38-.9 3.7 3.7 0 0 1-.9-1.38c-.16-.42-.36-1.06-.41-2.23C2.21 15.58 2.2 15.2 2.2 12s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41C8.42 2.21 8.8 2.2 12 2.2zm0 4.86a4.94 4.94 0 1 0 0 9.88 4.94 4.94 0 0 0 0-9.88zm0 8.15a3.21 3.21 0 1 1 0-6.42 3.21 3.21 0 0 1 0 6.42zm5.14-9.5a1.15 1.15 0 1 0 0 2.3 1.15 1.15 0 0 0 0-2.3z"></path></svg>Instagram<span class="sr-only"> <!-- -->(abre em nova aba)</span></a></li><li><a class="social-button" href="https://wa.me/5547933805454?text=Ol%C3%A1!%20Gostaria%20de%20saber%20mais%20informa%C3%A7%C3%B5es%20sobre%20or%C3%A7amentos%20e%20outras%20coisas." target="_blank" rel="noopener noreferrer"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.42.25-.69.25-1.29.18-1.41-.08-.13-.27-.2-.57-.35z"></path><path d="M12 0C5.37 0 0 5.37 0 12c0 2.12.55 4.1 1.52 5.83L.06 23.43a.75.75 0 0 0 .92.92l5.6-1.47A11.95 11.95 0 0 0 12 24c6.63 0 12-5.37 12-12S18.63 0 12 0zm0 22c-1.91 0-3.69-.5-5.23-1.39l-.37-.22-3.88 1.02 1.02-3.88-.22-.37A9.95 9.95 0 0 1 2 12C2 6.48 6.48 2 12 2s10 4.48 10 10-4.48 10-10 10z"></path></svg>WhatsApp<span class="sr-only"> <!-- -->(abre em nova aba)</span></a></li></ul></nav></aside><div class="card contact__form" style="opacity:0;transform:translateY(16px)"><form class="contact-form" noValidate="" aria-label="Formulário de contato" toolname="send_contact_message" tooldescription="Envia uma mensagem para Mauricio Sarda (desenvolvedor front-end). Campos obrigatórios: nome, e-mail e mensagem."><p class="contact-form__hint" id="_R_2lj_-hint">Campos com * são obrigatórios.</p><div class="form-field"><label class="form-field__label" for="_R_2lj_-name">Nome<!-- --> <span aria-hidden="true">*</span></label><input class="form-field__control" type="text" autoComplete="name" placeholder="Seu nome" required="" id="_R_2lj_-name" name="name" value=""/></div><div class="form-field"><label class="form-field__label" for="_R_2lj_-email">E-mail<!-- --> <span aria-hidden="true">*</span></label><input class="form-field__control" type="email" autoComplete="email" inputMode="email" placeholder="seu@email.com" required="" id="_R_2lj_-email" name="email" value=""/></div><div class="form-field"><label class="form-field__label" for="_R_2lj_-phone">Telefone<!-- --> <span class="form-field__optional">(<!-- -->opcional<!-- -->)</span></label><input class="form-field__control" type="tel" autoComplete="tel" inputMode="tel" maxLength="20" placeholder="+55 (47) 99999-9999" id="_R_2lj_-phone" name="phone" value=""/></div><div class="form-field"><label class="form-field__label" for="_R_2lj_-subject">Assunto<!-- --> <span class="form-field__optional">(<!-- -->opcional<!-- -->)</span></label><select class="form-field__control form-field__control--select" id="_R_2lj_-subject" name="subject"><option value="" selected="">Selecione</option><option value="orcamento">Orçamento</option><option value="duvida">Dúvida</option><option value="colaboracao">Colaboração</option><option value="outro">Outro</option></select></div><div class="form-field form-field--full"><label class="form-field__label" for="_R_2lj_-message">Mensagem<!-- --> <span aria-hidden="true">*</span></label><textarea class="form-field__control form-field__control--textarea" rows="5" placeholder="Conte sobre seu projeto ou ideia" required="" id="_R_2lj_-message" name="message"></textarea></div><div class="contact-form__honey" aria-hidden="true"><label for="_R_2lj_-honey">Não preencha este campo</label><input type="text" tabindex="-1" autoComplete="off" id="_R_2lj_-honey" name="honey" value=""/></div><div class="form-field form-field--full"><button class="button button--full" type="submit">Enviar mensagem<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></button></div><div class="contact-form__status"><div aria-live="polite"></div><div role="alert"></div></div></form></div></div></div></section></main><footer class="footer"><div class="container footer__inner"><p>© <time dateTime="2026">2026</time> <a href="https://micio.dev/">Mauricio Renato Sarda Filho</a>. <!-- -->Todos os direitos reservados.</p><nav aria-label="Páginas"><ul class="footer__links" role="list"><li><a href="/about/">Sobre</a></li><li><a href="/contact/">Contato</a></li><li><a href="/privacy/">Política de privacidade</a></li></ul></nav><a class="text-link" href="#inicio">Voltar ao topo<svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up" aria-hidden="true"><path d="m5 12 7-7 7 7"></path><path d="M12 19V5"></path></svg></a></div></footer></div>
+  </body>
 </html>

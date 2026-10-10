@@ -1,0 +1,234 @@
+<!doctype html>
+<html data-page="about" lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About Mauricio Sarda - Mauricio Sarda</title>
+    <meta name="description" content="Who Mauricio Sarda Filho is: an early-career front-end developer in Santa Catarina, Brazil. His path from hardware to code and his skills." />
+    <meta name="author" content="Mauricio Renato Sarda Filho" />
+    <meta name="theme-color" content="#fafaf9" />
+    <meta name="color-scheme" content="light dark" />
+
+    <!-- Theme (light/dark) applied before first paint: saved choice or the system one. -->
+    <script>
+      (function () {
+        var t;
+        try { t = localStorage.getItem('micio-theme'); } catch (e) {}
+        if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.dataset.theme = t;
+        document.querySelector('meta[name="theme-color"]').setAttribute('content', t === 'dark' ? '#0c0a09' : '#fafaf9');
+      })();
+    </script>
+
+    <!-- Language: canonical + alternate versions (no automatic redirect for Google) -->
+    <link rel="canonical" href="https://micio.dev/en/about/" />
+    <link rel="alternate" hreflang="pt-BR" href="https://micio.dev/about/" />
+    <link rel="alternate" hreflang="en" href="https://micio.dev/en/about/" />
+    <link rel="alternate" hreflang="x-default" href="https://micio.dev/about/" />
+
+    <!-- Social sharing -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="micio.dev" />
+    <meta property="og:url" content="https://micio.dev/en/about/" />
+    <meta property="og:title" content="About Mauricio Sarda - Mauricio Sarda" />
+    <meta property="og:description" content="Who Mauricio Sarda Filho is: an early-career front-end developer in Santa Catarina, Brazil. His path from hardware to code and his skills." />
+    <meta property="og:image" content="https://micio.dev/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Mauricio Sarda, front-end developer" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <!-- Resumo do site para modelos de IA (llmstxt.org). -->
+    <link rel="alternate" type="text/markdown" href="/llms.txt" title="llms.txt" />
+
+    <!--
+      Language preference saved by the visitor (only exists after they click
+      PT/EN). Search engine crawlers never have it, so Google always indexes
+      each page in its own language.
+    -->
+    <script>
+      (function () {
+        try {
+          if (localStorage.getItem('micio-lang') === 'pt') location.replace('../../about/' + location.hash);
+        } catch (e) { /* storage blocked */ }
+      })();
+    </script>
+
+    <!--
+      Google Analytics: only loads on micio.dev (previews and localhost don't
+      pollute the data) and after the page has finished loading, so it never
+      delays the first paint.
+    -->
+    <script>
+      (function () {
+        var GA_ID = 'G-T0G7L4JD7K';
+        if (location.hostname !== 'micio.dev') return;
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () { dataLayer.push(arguments); };
+        gtag('js', new Date());
+        gtag('config', GA_ID);
+        function load() {
+          var s = document.createElement('script');
+          s.async = true;
+          s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+          document.head.appendChild(s);
+        }
+        addEventListener('load', function () {
+          if ('requestIdleCallback' in window) requestIdleCallback(load, { timeout: 3000 });
+          else setTimeout(load, 1500);
+        });
+      })();
+    </script>
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://micio.dev/#website",
+      "url": "https://micio.dev/",
+      "name": "micio.dev",
+      "inLanguage": [
+        "pt-BR",
+        "en"
+      ],
+      "publisher": {
+        "@id": "https://micio.dev/#person"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://micio.dev/#person",
+      "name": "Mauricio Renato Sarda Filho",
+      "alternateName": "Mauricio Sarda",
+      "url": "https://micio.dev/",
+      "image": "https://micio.dev/og-image.jpg",
+      "jobTitle": "Front-End Developer",
+      "email": "mailto:mauriciorenatosarda@gmail.com",
+      "telephone": "+55-47-93380-5454",
+      "address": {
+        "@type": "PostalAddress",
+        "addressRegion": "Santa Catarina",
+        "addressCountry": "BR"
+      },
+      "knowsLanguage": [
+        "pt-BR",
+        "en",
+        "de"
+      ],
+      "knowsAbout": [
+        "HTML5",
+        "CSS3",
+        "JavaScript",
+        "React",
+        "Vite",
+        "Web accessibility",
+        "Responsive design",
+        "Adobe Premiere Pro"
+      ],
+      "sameAs": [
+        "https://www.linkedin.com/in/mauricio-sarda-filho/",
+        "https://www.instagram.com/mauriciosardafilho/",
+        "https://github.com/fleche12rsk"
+      ],
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "Professional inquiries",
+        "email": "mauriciorenatosarda@gmail.com",
+        "telephone": "+55-47-93380-5454",
+        "availableLanguage": [
+          "Portuguese",
+          "English"
+        ],
+        "url": "https://micio.dev/en/contact/"
+      },
+      "description": "Early-career front-end developer based in Santa Catarina, Brazil."
+    },
+    {
+      "@type": "ItemList",
+      "name": "Projects",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "item": {
+            "@type": "SoftwareApplication",
+            "name": "Ponto",
+            "applicationCategory": "BusinessApplication",
+            "operatingSystem": "Android, Web",
+            "url": "https://fleche12rsk.github.io/Ponto/",
+            "codeRepository": "https://github.com/fleche12rsk/Ponto",
+            "description": "Time tracking for freelancers with a monthly PDF report.",
+            "author": {
+              "@id": "https://micio.dev/#person"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "item": {
+            "@type": "SoftwareSourceCode",
+            "name": "SkillMatch JS",
+            "codeRepository": "https://github.com/fleche12rsk/SkillMatch-JS",
+            "programmingLanguage": "JavaScript",
+            "author": {
+              "@id": "https://micio.dev/#person"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "item": {
+            "@type": "WebSite",
+            "name": "Beauty Salon",
+            "url": "https://fleche12rsk.github.io/landing-page-01/",
+            "author": {
+              "@id": "https://micio.dev/#person"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "item": {
+            "@type": "WebSite",
+            "name": "Beauty Salon v2",
+            "url": "https://fleche12rsk.github.io/landing-page-02/",
+            "author": {
+              "@id": "https://micio.dev/#person"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "AboutPage",
+      "@id": "https://micio.dev/en/about/#page",
+      "url": "https://micio.dev/en/about/",
+      "name": "About Mauricio Sarda",
+      "description": "Who Mauricio Sarda Filho is: an early-career front-end developer in Santa Catarina, Brazil. His path from hardware to code and his skills.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://micio.dev/#website"
+      },
+      "about": {
+        "@id": "https://micio.dev/#person"
+      }
+    }
+  ]
+}
+    </script>
+    <script type="module" crossorigin src="/assets/main-B9F2Hof4.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/style-B4nBl9-i.css">
+  <link rel="preload" href="/assets/geist-latin-wght-normal-BgDaEnEv.woff2" as="font" type="font/woff2" crossorigin />
+  </head>
+  <body>
+    <div id="root"><a class="skip-link" href="#conteudo">Skip to content</a><header class="header"><nav class="nav container" aria-label="Main navigation"><a href="/en/#inicio" class="nav__brand" aria-label="Mauricio Sarda, go to the top">Mauricio Sarda</a><ul class="nav__menu" id="nav-menu" role="list"><li><a class="nav__link" href="/en/#sobre">About</a></li><li><a class="nav__link" href="/en/#trajetoria">Journey</a></li><li><a class="nav__link" href="/en/#habilidades">Skills</a></li><li><a class="nav__link" href="/en/#projetos">Projects</a></li><li><a class="nav__link" href="/en/#contato">Contact</a></li></ul><div class="nav__tools"><div class="lang-switch" role="group" aria-label="Site language"><a class="lang-switch__option" href="/about/" hrefLang="pt-BR" lang="pt-BR">PT<span class="sr-only"> (<!-- -->Português<!-- -->)</span></a><a class="lang-switch__option" href="/en/about/" hrefLang="en" lang="en" aria-current="page">EN<span class="sr-only"> (<!-- -->English<!-- -->)</span></a></div><button type="button" class="icon-button theme-toggle" aria-label="Switch to dark theme" title="Switch to dark theme"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-moon theme-toggle__moon" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sun theme-toggle__sun" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg></button><button type="button" class="icon-button nav__toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-menu" aria-hidden="true"><path d="M4 5h16"></path><path d="M4 12h16"></path><path d="M4 19h16"></path></svg></button></div></nav></header><main id="conteudo" tabindex="-1"><article class="page container" aria-labelledby="page-title"><header class="page__header"><nav aria-label="Breadcrumb"><ol class="breadcrumb"><li><a href="/en/">Home</a></li><li aria-current="page">About Mauricio Sarda</li></ol></nav><h1 class="page__title" id="page-title">About Mauricio Sarda</h1><p class="page__lead">I&#x27;m a web developer at the start of my career, eager to learn and to build. I believe good code and good design go hand in hand.</p></header><div class="page__body"><section class="tile page__block" aria-labelledby="sobre-texto"><h2 class="sr-only" id="sobre-texto">Who I am</h2><p>My name is <strong>Mauricio Renato Sarda Filho</strong>. My path into technology began with hardware maintenance and video editing, and it now expands into the world of web development.</p><p>I currently focus on front-end, building semantic, responsive and accessible interfaces. I&#x27;m fluent in English (B1) and have a foundation in German (A2), which lets me read documentation and collaborate on international projects.</p><dl class="details"><div class="details__row"><dt>Location</dt><dd>Santa Catarina, Brazil</dd></div><div class="details__row"><dt>Availability</dt><dd>Open to opportunities</dd></div><div class="details__row"><dt>Languages</dt><dd>Portuguese, English B1, German A2</dd></div><div class="details__row"><dt>Focus</dt><dd>Front-end development</dd></div></dl></section><section class="tile page__block" aria-labelledby="sobre-trajetoria"><h2 id="sobre-trajetoria">Journey</h2><ol class="page__list"><li><strong>Hardware<!-- -->: <!-- -->Opening up computers<!-- -->.</strong> <!-- -->It all started with diagnosing, assembling and maintaining desktops and laptops. That is where I learned how things work on the inside.</li><li><strong>Video<!-- -->: <!-- -->Telling stories on video<!-- -->.</strong> <!-- -->Adobe Premiere Pro brought cuts, transitions and animations. Video editing taught me rhythm and attention to detail.</li><li><strong>Code<!-- -->: <!-- -->My first lines of code<!-- -->.</strong> <!-- -->In SCTEC&#x27;s Front-End course I built SkillMatch JS, using classes, closures, Promises and async/await to match candidates and job openings.</li><li><strong>Today<!-- -->: <!-- -->Interfaces for people<!-- -->.</strong> <!-- -->Today I build semantic, responsive and accessible interfaces, and I took my first steps with React + Vite in the Ponto app.</li></ol></section><section class="tile page__block" aria-labelledby="sobre-habilidades"><h2 id="sobre-habilidades">Skills</h2><ul class="page__list"><li><strong>HTML5<!-- --> (<!-- -->Beginner<!-- -->).</strong> <!-- -->Semantic structure, accessibility and responsive design.</li><li><strong>CSS3<!-- --> (<!-- -->Beginner<!-- -->).</strong> <!-- -->Flexbox, Grid, CSS animations and responsive design.</li><li><strong>JavaScript<!-- --> (<!-- -->Basic<!-- -->).</strong> <!-- -->Building functions, callbacks and systems.</li><li><strong>React + Vite<!-- --> (<!-- -->Beginner<!-- -->).</strong> <!-- -->First steps, applied in the Ponto app.</li><li><strong>Video editing<!-- --> (<!-- -->Beginner<!-- -->).</strong> <!-- -->Cuts, animations, transitions and editing in Adobe Premiere Pro.</li><li><strong>PC maintenance<!-- --> (<!-- -->Intermediate<!-- -->).</strong> <!-- -->Hardware, diagnostics, assembly and maintenance of desktops and laptops.</li><li><strong>English B1<!-- --> (<!-- -->Intermediate<!-- -->).</strong> <!-- -->Reading documentation, written communication and technical collaboration.</li></ul></section><section class="tile page__block" aria-labelledby="sobre-projetos"><h2 id="sobre-projetos">Projects</h2><ul class="page__list"><li><strong>Portfolio</strong> (<!-- -->Personal website<!-- -->). <!-- -->This website. Rebuilt with React + Vite as a scroll-driven narrative, with light and dark themes, pre-rendered pages per language and a focus on performance and accessibility.</li><li><strong>Ponto</strong> (<!-- -->App · Android and web<!-- -->). <!-- -->Time tracking for freelancers: a stopwatch that turns into money. Press play when you start and, at the end of the month, export a PDF to send with the invoice. Works offline, no login.</li><li><strong>SkillMatch JS</strong> (<!-- -->First project<!-- -->). <!-- -->Built during SCTEC&#x27;s Front-End course. It analyses a candidate and a job opening and reports the compatibility percentage, missing skills and what to study next.</li><li><strong>Beauty Salon</strong> (<!-- -->Landing page<!-- -->). <!-- -->A landing page with responsive design and interactivity, built for an attractive and immersive experience.</li><li><strong>Beauty Salon v2</strong> (<!-- -->Landing page<!-- -->). <!-- -->A new take on the salon landing page, with an editorial layout, WhatsApp booking and responsive design.</li></ul><a class="button" href="/en/#projetos">View projects<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a></section></div></article></main><footer class="footer"><div class="container footer__inner"><p>© <time dateTime="2026">2026</time> <a href="https://micio.dev/">Mauricio Renato Sarda Filho</a>. <!-- -->All rights reserved.</p><nav aria-label="Pages"><ul class="footer__links" role="list"><li><a href="/en/about/" aria-current="page">About</a></li><li><a href="/en/contact/">Contact</a></li><li><a href="/en/privacy/">Privacy policy</a></li></ul></nav><a class="text-link" href="#conteudo">Back to top<svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up" aria-hidden="true"><path d="m5 12 7-7 7 7"></path><path d="M12 19V5"></path></svg></a></div></footer></div>
+  </body>
+</html>
