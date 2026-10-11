@@ -1,46 +1,74 @@
-# 👨‍💻 My Personal Portfolio
+# 👨‍💻 micio.dev, meu portfólio
 
-This is my second independent project, built to act as my digital resume/business card and centralize my evolution as a Front-End developer.
+[![Prévia do portfólio micio.dev](og-image.jpg)](https://micio.dev/)
 
-## 🎯 About the Project
+Portfólio de **Mauricio Renato Sardá Filho**, desenvolvedor front-end em Rio do Sul (SC).
+É o meu cartão de visitas digital: quem eu sou, o que eu sei fazer, os serviços que ofereço e os projetos que já construí.
 
-The main objective of this website is to present who I am, my technical skills, and the projects I have been developing at the beginning of my programming career. It was designed with a special focus on **accessibility**, **responsive design**, and **fluid animations**.
+🌐 **Site:** [micio.dev](https://micio.dev/) · [English version](https://micio.dev/en/)
 
-I firmly believe that good code and good design should go hand in hand, providing an intuitive and elegant user experience (UX).
+## 🎯 Sobre o projeto
 
-## 🛠️ Technologies Used
+Este é o meu segundo projeto independente, e ele já teve duas versões:
 
-The portfolio was built using the following programming languages:
+1. **Primeira versão:** feita em HTML, CSS e JavaScript puros, com cursor personalizado, tela de carregamento e partículas animadas.
+2. **Versão atual:** reconstruída do zero em **React + Vite**, com uma narrativa guiada pela rolagem (*scrollytelling*). O foco passou a ser velocidade, acessibilidade e aparecer bem no Google.
 
-* **HTML5:** Semantic structuring ensuring optimized reading by screen readers and good SEO practices.
+## ✨ Destaques
 
-* **CSS3:** Modern styling using CSS variables, Flexbox, CSS Grid, Media Queries for full responsiveness. * **JavaScript:** Logic for interface interactions, such as custom cursor, loading screen (loader), and interactive mobile menu.
+- **Narrativa pela rolagem:** a frase do "Sobre" acende palavra por palavra, a trajetória muda de etapa conforme você rola e, no computador, os projetos andam na horizontal.
+- **Tema claro e escuro:** segue o sistema e lembra a sua escolha, sem "piscar" ao abrir.
+- **Dois idiomas:** português em `/` e inglês em `/en/`, cada um com a própria página para o Google.
+- **Páginas extras:** [Sobre](https://micio.dev/about/), [Serviços](https://micio.dev/services/), [Contato](https://micio.dev/contact/) e [Privacidade](https://micio.dev/privacy/).
+- **Formulário de contato que funciona de verdade**, com validação acessível (FormSubmit).
+- **Acessível:** navegação completa pelo teclado, contraste adequado nos dois temas e respeito ao modo "reduzir movimento" do sistema.
+- **Pronto para IAs:** `llms.txt`, dados estruturados (schema.org) e formulário marcado para agentes (WebMCP).
 
-## ✨ Some Features
+## 📈 Resultados
 
-* **Responsive Design:** The interface adapts perfectly to mobile devices, tablets, and desktops.
+Medido com o Lighthouse (celular), antes e depois da reconstrução:
 
-* **Custom Visual Elements:** Custom cursor that interacts with mouse movement and an animated loader on page initialization.
+| | Primeira versão | Versão atual |
+|---|---|---|
+| Desempenho | 65 | **96 a 99** |
+| Acessibilidade | 91 | **100** |
+| Boas práticas | 96 | **100** |
+| SEO | 100 | **100** |
+| Conteúdo principal aparece em | 38 s | **cerca de 2 s** |
+| Peso da página | 7,2 MB | **cerca de 240 KB** |
 
-* **Form Integration:** Fully functional contact section operating through the FormSubmit API.
+A maior diferença veio da foto de perfil: eram 6,7 MB, e agora são versões leves (AVIF e WebP) de 12 a 47 KB, cada uma no tamanho certo para a tela.
 
-## 🚀 Featured Projects
+## 🛠️ Tecnologias
 
-In this portfolio, you will find links and details about the practical projects I have been developing, including:
+- **React 19 + Vite 8:** interface e build, com as páginas pré-renderizadas (o conteúdo chega pronto, antes do JavaScript).
+- **Motion:** animações ligadas à rolagem.
+- **Lenis:** rolagem suave.
+- **Lucide e Simple Icons:** ícones e logos das tecnologias.
+- **Fontsource (Geist):** fontes servidas pelo próprio site.
+- **HTML semântico e CSS** com variáveis, Grid e Flexbox.
 
-1. **SkillMatch JS:** System for analyzing compatibility between candidates and job openings using JavaScript logic.
+## 📁 Sobre este repositório
 
-2. **Landing Pages (Beauty Salon v1 and v2):** Pages focused on animations, responsiveness, and interactivity.
+Este repositório guarda a **versão publicada** do site (os arquivos gerados pelo build), servida pelo GitHub Pages no domínio micio.dev.
+O código-fonte em React fica em um repositório separado.
 
-3. **Sítio Três Cascatas:** Landing page developed for a real lodging experience, using immersive design.
+## 🚀 Projetos em destaque no portfólio
 
-## 📫 How to find me
+1. **[Ponto](https://fleche12rsk.github.io/Ponto/):** app de controle de horas para freelancers que gera um relatório mensal em PDF (React, Vite, TypeScript e Capacitor).
+2. **[Preciosa Aroma e Arte](https://preciosaaromaearte.lojaintegrada.com.br/):** redesign da loja virtual de uma marca de decoração artesanal na Loja Integrada (CSS e JavaScript).
+3. **[SkillMatch JS](https://github.com/fleche12rsk/SkillMatch-JS):** compara o perfil de um candidato com vagas e mostra a compatibilidade (JavaScript).
+4. **[Salão de beleza](https://fleche12rsk.github.io/landing-page-01/):** landing page responsiva (HTML, CSS e JavaScript).
 
-I am always open to new opportunities, collaborations, and lots of learning.
+## 📫 Contato
 
-* **LinkedIn:** [mauricio-sarda-filho](https://www.linkedin.com/in/mauricio-sarda-filho/)
-* **Instagram:** [@micio_dev](https://www.instagram.com/micio_dev/)
-* **Email:** [mauriciorenatosarda@gmail.com](mailto:mauriciorenatosarda@gmail.com)
+Estou aberto a oportunidades: sites para o seu negócio, freelas, estágio e colaborações.
+
+- **Site:** [micio.dev/contact](https://micio.dev/contact/)
+- **LinkedIn:** [mauricio-sarda-filho](https://www.linkedin.com/in/mauricio-sarda-filho/)
+- **Instagram:** [@mauriciosardafilho](https://www.instagram.com/mauriciosardafilho/)
+- **E-mail:** [mauriciorenatosarda@gmail.com](mailto:mauriciorenatosarda@gmail.com)
 
 ---
-*Made with ❤️ and lots of coffee ☕ by Mauricio Renato Sarda Filho.*
+
+&copy; 2026 [Mauricio Renato Sardá Filho](https://micio.dev/). Todos os direitos reservados.
