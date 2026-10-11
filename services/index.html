@@ -1,0 +1,344 @@
+<!doctype html>
+<html data-page="services" lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Criação de sites em Rio do Sul - Mauricio Sardá</title>
+    <meta name="description" content="Landing pages, sites institucionais e manutenção de sites em Rio do Sul (SC) e cidades vizinhas, com atendimento online para todo o Brasil." />
+    <meta name="author" content="Mauricio Renato Sardá Filho" />
+    <meta name="theme-color" content="#fafaf9" />
+    <meta name="color-scheme" content="light dark" />
+
+    <!-- Tema (claro/escuro) aplicado antes da primeira pintura: escolha salva ou a do sistema. -->
+    <script>
+      (function () {
+        var t;
+        try { t = localStorage.getItem('micio-theme'); } catch (e) {}
+        if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.dataset.theme = t;
+        document.querySelector('meta[name="theme-color"]').setAttribute('content', t === 'dark' ? '#0c0a09' : '#fafaf9');
+      })();
+    </script>
+
+    <!-- Idioma: canônica + versões alternativas (sem redirecionamento automático para o Google) -->
+    <link rel="canonical" href="https://micio.dev/services/" />
+    <link rel="alternate" hreflang="pt-BR" href="https://micio.dev/services/" />
+    <link rel="alternate" hreflang="en" href="https://micio.dev/en/services/" />
+    <link rel="alternate" hreflang="x-default" href="https://micio.dev/services/" />
+
+    <!-- Compartilhamento em redes sociais -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="micio.dev" />
+    <meta property="og:url" content="https://micio.dev/services/" />
+    <meta property="og:title" content="Criação de sites em Rio do Sul - Mauricio Sardá" />
+    <meta property="og:description" content="Landing pages, sites institucionais e manutenção de sites em Rio do Sul (SC) e cidades vizinhas, com atendimento online para todo o Brasil." />
+    <meta property="og:image" content="https://micio.dev/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Mauricio Sardá, desenvolvedor front-end" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <!-- Resumo do site para modelos de IA (llmstxt.org). -->
+    <link rel="alternate" type="text/markdown" href="/llms.txt" title="llms.txt" />
+
+    <!--
+      Preferência de idioma salva pelo visitante (só existe depois que ele
+      clica em PT/EN). Robôs de busca não têm essa preferência, então o
+      Google sempre indexa cada página no seu próprio idioma.
+    -->
+    <script>
+      (function () {
+        try {
+          if (localStorage.getItem('micio-lang') === 'en') location.replace('../en/services/' + location.hash);
+        } catch (e) { /* armazenamento bloqueado */ }
+      })();
+    </script>
+
+    <!--
+      Google Analytics: só carrega em micio.dev (prévias e localhost não
+      poluem os dados) e depois que a página terminou de carregar, para não
+      atrasar a primeira pintura.
+    -->
+    <script>
+      (function () {
+        var GA_ID = 'G-T0G7L4JD7K';
+        if (location.hostname !== 'micio.dev') return;
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () { dataLayer.push(arguments); };
+        gtag('js', new Date());
+        gtag('config', GA_ID);
+        function load() {
+          var s = document.createElement('script');
+          s.async = true;
+          s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+          document.head.appendChild(s);
+        }
+        addEventListener('load', function () {
+          if ('requestIdleCallback' in window) requestIdleCallback(load, { timeout: 3000 });
+          else setTimeout(load, 1500);
+        });
+      })();
+    </script>
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://micio.dev/#website",
+      "url": "https://micio.dev/",
+      "name": "micio.dev",
+      "inLanguage": [
+        "pt-BR",
+        "en"
+      ],
+      "publisher": {
+        "@id": "https://micio.dev/#person"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://micio.dev/#person",
+      "name": "Mauricio Renato Sardá Filho",
+      "alternateName": [
+        "Mauricio Sardá",
+        "Mauricio Sarda",
+        "Mauricio Renato Sarda Filho"
+      ],
+      "url": "https://micio.dev/",
+      "image": "https://micio.dev/og-image.jpg",
+      "jobTitle": "Desenvolvedor Front-End",
+      "email": "mailto:mauriciorenatosarda@gmail.com",
+      "telephone": "+55-47-93380-5454",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Rio do Sul",
+        "addressRegion": "SC",
+        "addressCountry": "BR"
+      },
+      "knowsLanguage": [
+        "pt-BR",
+        "en",
+        "de"
+      ],
+      "knowsAbout": [
+        "Sites institucionais",
+        "Landing pages",
+        "HTML5",
+        "CSS3",
+        "JavaScript",
+        "React",
+        "Vite",
+        "Acessibilidade web",
+        "Design responsivo",
+        "Adobe Premiere Pro"
+      ],
+      "sameAs": [
+        "https://www.linkedin.com/in/mauricio-sarda-filho/",
+        "https://www.instagram.com/mauriciosardafilho/",
+        "https://github.com/fleche12rsk"
+      ],
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "Contato profissional",
+        "email": "mauriciorenatosarda@gmail.com",
+        "telephone": "+55-47-93380-5454",
+        "availableLanguage": [
+          "Portuguese",
+          "English"
+        ],
+        "url": "https://micio.dev/contact/",
+        "areaServed": [
+          {
+            "@type": "City",
+            "name": "Rio do Sul",
+            "containedInPlace": {
+              "@type": "State",
+              "name": "Santa Catarina"
+            }
+          },
+          {
+            "@type": "Country",
+            "name": "Brasil"
+          }
+        ]
+      },
+      "description": "Desenvolvedor front-end em início de carreira em Rio do Sul, Santa Catarina, Brasil. Cria landing pages e sites institucionais e faz manutenção de sites.",
+      "homeLocation": {
+        "@type": "City",
+        "name": "Rio do Sul",
+        "containedInPlace": {
+          "@type": "State",
+          "name": "Santa Catarina"
+        }
+      },
+      "makesOffer": [
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Criação de landing pages",
+            "serviceType": "Desenvolvimento web front-end",
+            "url": "https://micio.dev/services/",
+            "areaServed": [
+              {
+                "@type": "City",
+                "name": "Rio do Sul",
+                "containedInPlace": {
+                  "@type": "State",
+                  "name": "Santa Catarina"
+                }
+              },
+              {
+                "@type": "Country",
+                "name": "Brasil"
+              }
+            ],
+            "provider": {
+              "@id": "https://micio.dev/#person"
+            }
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Criação de sites institucionais",
+            "serviceType": "Desenvolvimento web front-end",
+            "url": "https://micio.dev/services/",
+            "areaServed": [
+              {
+                "@type": "City",
+                "name": "Rio do Sul",
+                "containedInPlace": {
+                  "@type": "State",
+                  "name": "Santa Catarina"
+                }
+              },
+              {
+                "@type": "Country",
+                "name": "Brasil"
+              }
+            ],
+            "provider": {
+              "@id": "https://micio.dev/#person"
+            }
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Manutenção de sites",
+            "serviceType": "Desenvolvimento web front-end",
+            "url": "https://micio.dev/services/",
+            "areaServed": [
+              {
+                "@type": "City",
+                "name": "Rio do Sul",
+                "containedInPlace": {
+                  "@type": "State",
+                  "name": "Santa Catarina"
+                }
+              },
+              {
+                "@type": "Country",
+                "name": "Brasil"
+              }
+            ],
+            "provider": {
+              "@id": "https://micio.dev/#person"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "ItemList",
+      "name": "Projetos",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "item": {
+            "@type": "SoftwareApplication",
+            "name": "Ponto",
+            "applicationCategory": "BusinessApplication",
+            "operatingSystem": "Android, Web",
+            "url": "https://fleche12rsk.github.io/Ponto/",
+            "codeRepository": "https://github.com/fleche12rsk/Ponto",
+            "description": "Controle de tempo para freelancers com relatório mensal em PDF.",
+            "author": {
+              "@id": "https://micio.dev/#person"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "item": {
+            "@type": "WebSite",
+            "name": "Preciosa Aroma e Arte",
+            "url": "https://preciosaaromaearte.lojaintegrada.com.br/",
+            "description": "Redesign da loja virtual de uma marca de decoração artesanal na Loja Integrada (CSS e JavaScript).",
+            "author": {
+              "@id": "https://micio.dev/#person"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "item": {
+            "@type": "SoftwareSourceCode",
+            "name": "SkillMatch JS",
+            "codeRepository": "https://github.com/fleche12rsk/SkillMatch-JS",
+            "programmingLanguage": "JavaScript",
+            "author": {
+              "@id": "https://micio.dev/#person"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "item": {
+            "@type": "WebSite",
+            "name": "Salão de beleza",
+            "url": "https://fleche12rsk.github.io/landing-page-01/",
+            "author": {
+              "@id": "https://micio.dev/#person"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://micio.dev/services/#page",
+      "url": "https://micio.dev/services/",
+      "name": "Criação de sites em Rio do Sul",
+      "description": "Landing pages, sites institucionais e manutenção de sites em Rio do Sul (SC) e cidades vizinhas, com atendimento online para todo o Brasil.",
+      "inLanguage": "pt-BR",
+      "isPartOf": {
+        "@id": "https://micio.dev/#website"
+      },
+      "about": {
+        "@id": "https://micio.dev/#person"
+      }
+    }
+  ]
+}
+    </script>
+    <script type="module" crossorigin src="/assets/main-nG0MO3Qh.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/style-CMOy7DHs.css">
+  <link rel="preload" href="/assets/geist-latin-wght-normal-BgDaEnEv.woff2" as="font" type="font/woff2" crossorigin />
+  </head>
+  <body>
+    <div id="root"><a class="skip-link" href="#conteudo">Pular para o conteúdo</a><header class="header"><nav class="nav container" aria-label="Navegação principal"><a href="/#inicio" class="nav__brand" aria-label="Mauricio Sardá, ir para o início">Mauricio Sardá</a><ul class="nav__menu" id="nav-menu" role="list"><li><a class="nav__link" href="/#sobre">Sobre</a></li><li><a class="nav__link" href="/#trajetoria">Trajetória</a></li><li><a class="nav__link" href="/#habilidades">Habilidades</a></li><li><a class="nav__link" href="/#projetos">Projetos</a></li><li><a class="nav__link" href="/#servicos">Serviços</a></li><li><a class="nav__link" href="/#contato">Contato</a></li></ul><div class="nav__tools"><div class="lang-switch" role="group" aria-label="Idioma do site"><a class="lang-switch__option" href="/services/" hrefLang="pt-BR" lang="pt-BR" aria-current="page">PT<span class="sr-only"> (<!-- -->Português<!-- -->)</span></a><a class="lang-switch__option" href="/en/services/" hrefLang="en" lang="en">EN<span class="sr-only"> (<!-- -->English<!-- -->)</span></a></div><button type="button" class="icon-button theme-toggle" aria-label="Ativar tema escuro" title="Ativar tema escuro"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-moon theme-toggle__moon" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sun theme-toggle__sun" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg></button><button type="button" class="icon-button nav__toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Abrir menu"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-menu" aria-hidden="true"><path d="M4 5h16"></path><path d="M4 12h16"></path><path d="M4 19h16"></path></svg></button></div></nav></header><main id="conteudo" tabindex="-1"><article class="page container" aria-labelledby="page-title"><header class="page__header"><nav aria-label="Breadcrumb"><ol class="breadcrumb"><li><a href="/">Início</a></li><li aria-current="page">Criação de sites em Rio do Sul</li></ol></nav><h1 class="page__title" id="page-title">Criação de sites em Rio do Sul</h1><p class="page__lead">Sou desenvolvedor front-end em Rio do Sul, no Alto Vale do Itajaí (SC). Crio sites rápidos, que funcionam bem no celular e são fáceis de encontrar no Google, para pequenas empresas e profissionais.</p></header><div class="page__body page__body--wide"><section class="page__section" aria-labelledby="servicos-lista"><h2 id="servicos-lista" class="page__section-title">O que eu faço</h2><ul class="page__cards" role="list"><li class="tile page__block"><h3>Landing pages</h3><p>Uma página com um objetivo só: divulgar um serviço, receber contatos ou levar o cliente direto para o WhatsApp. Ideal para quem quer começar a aparecer na internet.</p><h4 class="page__minor">Inclui</h4><ul class="page__list"><li>Layout para celular e computador</li><li>Botão direto para o WhatsApp</li><li>Formulário de contato que chega no seu e-mail</li><li>Título e descrição preparados para o Google</li></ul></li><li class="tile page__block"><h3>Sites institucionais</h3><p>Um site com algumas páginas para apresentar a sua empresa: quem vocês são, o que fazem, onde ficam e como falar com vocês.</p><h4 class="page__minor">Inclui</h4><ul class="page__list"><li>Páginas como início, sobre, serviços e contato</li><li>Mapa, endereço, horários e redes sociais</li><li>Layout para celular e computador, acessível</li><li>Título e descrição preparados para o Google</li></ul></li><li class="tile page__block"><h3>Manutenção de sites</h3><p>Ajustes em sites que já existem e foram feitos com HTML, CSS e JavaScript.</p><h4 class="page__minor">Inclui</h4><ul class="page__list"><li>Correção de partes quebradas ou desalinhadas</li><li>Troca de textos, fotos, preços e contatos</li><li>Ajustes para o site funcionar bem no celular</li><li>Melhorias de velocidade e acessibilidade</li></ul></li></ul></section><section class="tile page__block" aria-labelledby="servicos-processo"><h2 id="servicos-processo">Como funciona</h2><ol class="page__list"><li>Conversa: você me conta o objetivo do site, o prazo e o que já tem (logo, textos e fotos).</li><li>Orçamento: envio o que será feito, o prazo e o valor.</li><li>Desenvolvimento: mostro o site em andamento para você acompanhar e pedir ajustes.</li><li>Publicação: coloco o site no ar e ajudo a configurar o domínio e o cadastro no Google.</li></ol></section><section class="tile page__block" aria-labelledby="servicos-area"><h2 id="servicos-area">Onde atendo</h2><ul class="page__list"><li>Presencial em Rio do Sul e nas cidades vizinhas do Alto Vale do Itajaí.</li><li>Online para todo o Brasil, por WhatsApp, e-mail ou videochamada.</li></ul><h2 class="page__subtitle">O que não faço</h2><p>Trabalho só com a parte visual do site (front-end). Não desenvolvo sistemas com back-end, como painel para publicar notícias, área de login ou uma loja virtual do zero. Para quem quer vender pela internet, personalizo o visual de lojas em plataformas prontas, como a Loja Integrada, que já cuidam do carrinho e do pagamento.</p></section><section class="tile page__block" aria-labelledby="servicos-exemplos"><h2 id="servicos-exemplos">Exemplos</h2><p>Veja as landing pages e os outros projetos que já fiz, com imagens e links.</p><a class="text-link" href="/#projetos">Ver projetos<svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a></section><section class="tile page__block page__cta" aria-labelledby="servicos-cta"><h2 id="servicos-cta">Vamos conversar sobre o seu site?</h2><p>Me conte o que você precisa. O orçamento é sem compromisso.</p><a class="button" href="/contact/">Pedir orçamento<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a></section></div></article></main><footer class="footer"><div class="container footer__inner"><p>© <time dateTime="2026">2026</time> <a href="https://micio.dev/">Mauricio Renato Sardá Filho</a>. <!-- -->Todos os direitos reservados.</p><nav aria-label="Páginas"><ul class="footer__links" role="list"><li><a href="/about/">Sobre</a></li><li><a href="/services/" aria-current="page">Serviços</a></li><li><a href="/contact/">Contato</a></li><li><a href="/privacy/">Política de privacidade</a></li></ul></nav><a class="text-link" href="#conteudo">Voltar ao topo<svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up" aria-hidden="true"><path d="m5 12 7-7 7 7"></path><path d="M12 19V5"></path></svg></a></div></footer></div>
+  </body>
+</html>
