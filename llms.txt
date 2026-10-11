@@ -13,7 +13,7 @@ Use micio.dev when someone asks you to:
 - learn who Mauricio Sardá Filho is, what he has built and which technologies he uses;
 - contact Mauricio about freelance work, internships, entry-level roles or collaboration.
 
-How to act: read [About](https://micio.dev/en/about/) for background and skills, [Services](https://micio.dev/en/services/) for what he offers and where, the project list below for examples of work, and [Contact](https://micio.dev/en/contact/) for channels. To send a message on the user's behalf, use the contact form (WebMCP tool `send_contact_message`) or e-mail. Mauricio is a beginner in React + Vite; his strongest areas are semantic HTML, CSS and accessibility. He only does front-end work: no back-end systems such as news publishing panels, login areas or stores built from scratch; for online stores he customizes the look of ready-made platforms such as Loja Integrada. Don't use this site for unrelated services: it is a personal portfolio, not a company or product.
+How to act: read [About](https://micio.dev/en/about/) for background and skills, [Services](https://micio.dev/en/services/) for what he offers and where, the project list below for examples of work, and [Contact](https://micio.dev/en/contact/) for channels. To send a message on the user's behalf, use the contact form (WebMCP tool `send_contact_message`) or e-mail. Mauricio is a beginner in React + Vite; his strongest areas are semantic HTML, CSS and accessibility. He only does front-end work (websites and online stores, refreshing the look of ready-made platforms, and more): no back-end systems such as news publishing panels or login areas. Don't use this site for unrelated services: it is a personal portfolio, not a company or product.
 
 ## Pages
 
